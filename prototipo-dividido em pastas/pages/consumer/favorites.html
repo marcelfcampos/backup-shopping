@@ -1,0 +1,42 @@
+<div class="consumer-shell">
+    <header class="app-header container">
+        <a class="wordmark" href="#/consumer/feed">gru<span>place</span></a>
+
+        <nav class="consumer-nav" aria-label="Navegação principal">
+            <a href="#/consumer/feed">Explorar</a>
+            <a href="#/consumer/favorites">Favoritos</a>
+            <a href="#/consumer/profile">Perfil</a>
+        </nav>
+
+        <div class="header-actions">
+            <span class="shopping-switcher">● Shopping Gruplace</span>
+            <button class="outline-button hide-mobile" data-route="/login">Entrar</button>
+            <button class="icon-button" data-route="/profiles" aria-label="Abrir menu">☰</button>
+        </div>
+    </header>
+
+    <main class="container page">
+        <div class="page-heading">
+            <div>
+                <p class="eyebrow">Sua curadoria</p>
+                <h1>Favoritos que pedem uma visita.</h1>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <h2>Publicações salvas</h2>
+        </div>
+        <div class="feed-grid js-saved-publications"></div>
+
+        <div class="section-title">
+            <h2>Lojas seguidas</h2>
+        </div>
+        <div class="grid grid-3 js-followed-stores"></div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegação inferior">
+        <button data-route="/consumer/feed">⌂<br>Explorar</button>
+        <button data-route="/consumer/favorites">♡<br>Favoritos</button>
+        <button data-route="/consumer/profile">○<br>Perfil</button>
+    </nav>
+</div>

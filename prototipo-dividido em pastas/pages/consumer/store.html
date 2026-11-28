@@ -1,0 +1,54 @@
+<div class="consumer-shell">
+    <header class="app-header container">
+        <a class="wordmark" href="#/consumer/feed">gru<span>place</span></a>
+
+        <nav class="consumer-nav" aria-label="Navegação principal">
+            <a href="#/consumer/feed">Explorar</a>
+            <a href="#/consumer/favorites">Favoritos</a>
+            <a href="#/consumer/profile">Perfil</a>
+        </nav>
+
+        <div class="header-actions">
+            <span class="shopping-switcher">● Shopping Gruplace</span>
+            <button class="outline-button hide-mobile" data-route="/login">Entrar</button>
+            <button class="icon-button" data-route="/profiles" aria-label="Abrir menu">☰</button>
+        </div>
+    </header>
+
+    <main class="container page">
+        <section class="surface store-banner">
+            <div class="store-logo js-store-logo" style="background:#c8d4ff">AN</div>
+            <div>
+                <span class="eyebrow js-store-category">Moda · Shopping Gruplace</span>
+                <h1 class="js-store-name" style="margin:7px 0;font-size:32px">Atelier Norte</h1>
+                <span class="muted js-store-followers" style="color:#bbb">1.248 seguidores · Piso 2</span>
+            </div>
+            <button class="primary-button js-store-follow" style="margin-left:auto">Seguir loja</button>
+        </section>
+
+        <section class="page-heading" style="margin-top:48px">
+            <div>
+                <p class="eyebrow">A loja por trás das escolhas</p>
+                <h1 class="js-store-description">Descrição da loja.</h1>
+            </div>
+            <p>Uma presença viva no shopping, com novidades, produtos e experiências que você pode conhecer de perto.
+            </p>
+        </section>
+
+        <div class="section-title">
+            <h2>Publicações</h2>
+        </div>
+        <div class="feed-grid js-store-publications"></div>
+
+        <div class="section-title">
+            <h2>Produtos</h2>
+        </div>
+        <div class="grid grid-3 js-store-products"></div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegação inferior">
+        <button data-route="/consumer/feed">⌂<br>Explorar</button>
+        <button data-route="/consumer/favorites">♡<br>Favoritos</button>
+        <button data-route="/consumer/profile">○<br>Perfil</button>
+    </nav>
+</div>

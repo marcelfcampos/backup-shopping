@@ -1,0 +1,2442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gruplace — Plataforma Integrada & IA Concierge</title>
+  <meta name="description" content="Painel do consumidor no Gruplace com IA Concierge e Destaques Patrocinados." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;800&display=swap" />
+
+  <style>
+    /* =========================================================
+       GRUPLACE — DESIGN SYSTEM & CORE STYLES
+    ========================================================= */
+
+    :root {
+      --surface: #f7f7f8;
+      --card: #ffffff;
+
+      --ink: #111111;
+      --ink-soft: #4a4a4a;
+      --ink-muted: #8a8880;
+
+      --line: #e7e5dd;
+      --input-bg: #f4f4f3;
+
+      --blue: #0a66ff;
+      --blue-hover: #0052d6;
+      --blue-light: rgba(10, 102, 255, 0.08);
+
+      --purple: #7c3aed;
+      --purple-light: rgba(124, 58, 237, 0.08);
+
+      --amber: #d97706;
+      --amber-light: rgba(217, 119, 6, 0.1);
+
+      --radius: 14px;
+      --radius-lg: 20px;
+      --radius-md: 12px;
+
+      --shadow:
+        0 1px 2px rgba(17, 17, 17, 0.04),
+        0 8px 24px rgba(17, 17, 17, 0.04);
+
+      --shadow-hover:
+        0 2px 4px rgba(17, 17, 17, 0.05),
+        0 14px 32px rgba(17, 17, 17, 0.07);
+
+      --sidebar-width: 240px;
+      --right-width: 280px;
+
+      --content-max: 680px;
+      --page-max: 1280px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--surface);
+      color: var(--ink);
+      font-family:
+        "Inter",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    textarea {
+      font-family: inherit;
+    }
+
+    /* APP LAYOUT SHELL */
+    .app {
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: var(--page-max);
+      min-height: 100vh;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      background: var(--surface);
+    }
+
+    /* DESKTOP SIDEBAR */
+    .desktop-sidebar {
+      display: none;
+    }
+
+    .sidebar-inner {
+      position: sticky;
+      top: 24px;
+      padding: 24px 20px;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .side-nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: background .18s ease, color .18s ease;
+    }
+
+    .side-nav-item:hover {
+      background: var(--card);
+      color: var(--ink);
+    }
+
+    .side-nav-item[aria-current="page"] {
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: var(--shadow);
+    }
+
+    .side-nav-item.ia-item[aria-current="page"] {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(10, 102, 255, 0.1) 100%);
+      color: var(--purple);
+    }
+
+    .side-nav-item svg {
+      flex: 0 0 auto;
+    }
+
+    /* MAIN CONTENT */
+    .main-column {
+      width: 100%;
+      min-width: 0;
+      padding-bottom: 100px;
+    }
+
+    /* COMPACT PROFILE HEADER */
+    .profile-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(247, 247, 248, 0.88);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 20px;
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: var(--content-max);
+      margin: 0 auto;
+    }
+
+    .profile-header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .user-greeting {
+      margin: 0;
+      font-size: clamp(20px, 4.5vw, 24px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mall-context-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+    }
+
+    .mall-icon {
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+    }
+
+    .mall-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      text-align: left;
+    }
+
+    .mall-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .mall-city {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .btn-change-mall {
+      background: transparent;
+      border: 0;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 0 2px 8px;
+      border-left: 1px solid var(--line);
+      cursor: pointer;
+      transition: opacity .18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-change-mall:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+
+    /* SECTIONS LAYOUT CONTAINER */
+    .profile-content {
+      width: 100%;
+      max-width: var(--content-max);
+      margin: 0 auto;
+      padding: 20px 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .tab-page {
+      display: none;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .tab-page.active {
+      display: flex;
+    }
+
+    .section-title-group {
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 3px 0 0;
+    }
+
+    .view-all-link {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--blue);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .view-all-link:hover {
+      text-decoration: underline;
+    }
+
+    /* CARDS DO FEED */
+    .feed-cards-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 14px 16px;
+    }
+
+    .store-logo {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .store-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .store-name {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .store-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tag {
+      flex: 0 0 auto;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 9px;
+      background: var(--surface);
+    }
+
+    .tag.is-blue {
+      color: var(--blue);
+      border-color: rgba(10, 102, 255, .24);
+      background: var(--blue-light);
+    }
+
+    .tag.is-sponsored {
+      color: var(--amber);
+      border-color: rgba(217, 119, 6, 0.3);
+      background: var(--amber-light);
+    }
+
+    .cover {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #eceae3;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card-body {
+      padding: 14px 16px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 650;
+      letter-spacing: -.02em;
+    }
+
+    .card-text {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    .cta {
+      margin: 14px 0 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--ink);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 18px;
+      cursor: pointer;
+      transition: transform .16s ease, opacity .16s ease;
+    }
+
+    .cta:hover {
+      opacity: .88;
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================
+       AÇÕES DO CARD
+    ========================================================= */
+    /* Container de ações alinhadas lado a lado */
+    .card-actions-row {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Abrir Loja */
+    .card-actions-row .cta {
+      margin: 0;
+    }
+
+    /* Seguir */
+    .card-actions-row .btn-follow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+
+      padding: 9px 18px;
+      box-sizing: border-box;
+
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+
+      font-size: 13.5px;
+      font-weight: 600;
+
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+
+    /* Hover */
+    .card-actions-row .btn-follow:hover {
+      background: #eee;
+    }
+
+    /* Seguindo */
+    .card-actions-row .btn-follow.following {
+      background: var(--blue-light);
+      color: var(--blue);
+      border-color: rgba(10, 102, 255, 0.3);
+    }
+
+    /* Ícone */
+    .card-actions-row .btn-follow svg {
+      width: 18px;
+      height: 18px;
+
+      display: none;
+    }
+
+    /* Ícone no estado Seguindo */
+    .card-actions-row .btn-follow.following svg {
+      display: block;
+    }
+
+
+    /* =========================================================
+       ESTILOS EXCLUSIVOS: DESTAQUES PATROCINADOS
+    ========================================================= */
+
+    .sponsored-card-banner {
+      background: #3b170b;
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-hover);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sponsored-banner-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      z-index: 2;
+    }
+
+    .sponsored-banner-title {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      text-transform: uppercase;
+      max-width: 220px;
+    }
+
+    .sponsored-banner-info {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      z-index: 2;
+    }
+
+    .sponsored-banner-slogan {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: #fcd34d;
+    }
+
+    .sponsored-banner-date {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    .sponsored-banner-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .sponsored-banner-logo-icon {
+      width: 24px;
+      height: 24px;
+      background: #84cc16;
+      border-radius: 6px;
+    }
+
+    .sponsored-card-hero {
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+
+    .sponsored-card-hero:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .sponsored-stats-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .sponsored-stat-number {
+      font-size: 38px;
+      font-weight: 800;
+      color: #52525b;
+      line-height: 1;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .sponsored-stat-number span {
+      font-size: 20px;
+      margin-top: 2px;
+    }
+
+    .sponsored-stat-text {
+      font-size: 15px;
+      color: #4b5563;
+      line-height: 1.35;
+      border-left: 2px solid var(--line);
+      padding-left: 14px;
+    }
+
+    .sponsored-stat-text i {
+      color: #16a34a;
+      font-style: italic;
+    }
+
+    .sponsored-about-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .sponsored-about-img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 10px;
+      filter: grayscale(100%);
+    }
+
+    .sponsored-about-desc {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    .btn-sponsored-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-sponsored-action:hover {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    /* SUAS LOJAS HORIZONTAL */
+    .stores-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 4px 2px 12px;
+      scrollbar-width: none;
+      scroll-snap-type: x mandatory;
+    }
+
+    .stores-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .store-pill-card {
+      scroll-snap-align: start;
+      flex: 0 0 auto;
+      width: 130px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform .18s ease, border-color .18s ease;
+    }
+
+    .store-pill-card:hover {
+      transform: translateY(-2px);
+      border-color: #d0ceb8;
+    }
+
+    .store-pill-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .store-pill-name {
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    .store-pill-category {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    /* SEU SHOPPING */
+    .mall-hub-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .mall-hub-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mall-badge-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--blue-light);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .mall-hub-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mall-action-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background .18s ease;
+    }
+
+    .mall-action-btn:hover {
+      background: #eeece4;
+    }
+
+    /* INTERESSES */
+    .interests-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .interest-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+
+    .interest-chip.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .interest-chip:hover {
+      transform: translateY(-1px);
+    }
+
+    /* JORNADA */
+    .journey-container {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .journey-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      text-align: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .metric-number {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .journey-badge-level {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border-radius: 10px;
+    }
+
+    .level-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #ffd700;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .level-details {
+      flex: 1;
+    }
+
+    .level-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .level-progress-bar {
+      width: 100%;
+      height: 5px;
+      background: var(--line);
+      border-radius: 999px;
+      margin-top: 4px;
+      overflow: hidden;
+    }
+
+    .level-progress-fill {
+      width: 65%;
+      height: 100%;
+      background: var(--blue);
+      border-radius: 999px;
+    }
+
+    /* =========================================================
+       SEÇÃO: IA CONCIERGE STYLES & AUDIO CONTROLS
+    ========================================================= */
+
+    .concierge-hero {
+      background: linear-gradient(135deg, #111111 0%, #1e1b4b 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-hover);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .concierge-hero::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.4) 0%, rgba(0, 0, 0, 0) 70%);
+      pointer-events: none;
+    }
+
+    .concierge-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #a78bfa;
+      background: rgba(167, 139, 250, 0.15);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(167, 139, 250, 0.2);
+    }
+
+    .concierge-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .concierge-sub {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      margin: 0 0 20px;
+      max-width: 90%;
+    }
+
+    .intentions-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .intentions-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .intent-btn {
+      flex: 0 0 auto;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .intent-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .concierge-chat-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      height: 520px;
+      overflow: hidden;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background: #fafaf9;
+    }
+
+    .chat-msg {
+      max-width: 85%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .chat-msg.user {
+      align-self: flex-end;
+    }
+
+    .chat-msg.ai {
+      align-self: flex-start;
+    }
+
+    .msg-bubble {
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.45;
+      position: relative;
+    }
+
+    .chat-msg.user .msg-bubble {
+      background: var(--ink);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-msg.ai .msg-bubble {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-bottom-left-radius: 4px;
+      box-shadow: var(--shadow);
+    }
+
+    .msg-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chat-msg.user .msg-footer {
+      justify-content: flex-end;
+    }
+
+    .msg-time {
+      font-size: 10px;
+      color: var(--ink-muted);
+    }
+
+    .btn-audio-speak {
+      background: transparent;
+      border: none;
+      color: var(--purple);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: background 0.18s ease;
+    }
+
+    .btn-audio-speak:hover {
+      background: var(--purple-light);
+    }
+
+    .ai-recommendation-box {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ai-item-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.2s ease;
+    }
+
+    .ai-item-card:hover {
+      border-color: var(--blue);
+    }
+
+    .ai-item-img {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .ai-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ai-item-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ai-item-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin: 2px 0 0;
+    }
+
+    .ai-item-actions-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ai-item-action {
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .ai-item-action:hover {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .chat-input-area {
+      padding: 12px 16px;
+      background: var(--card);
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .chat-input {
+      flex: 1;
+      border: 1px solid var(--line);
+      background: var(--input-bg);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .chat-input:focus {
+      border-color: var(--purple);
+      background: #fff;
+    }
+
+    .chat-mic-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--ink-soft);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .chat-mic-btn:hover {
+      background: var(--purple-light);
+      color: var(--purple);
+    }
+
+    .chat-mic-btn.recording {
+      background: #ef4444;
+      color: #ffffff;
+      border-color: #ef4444;
+      animation: pulseMic 1.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseMic {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+      }
+
+      70% {
+        transform: scale(1.06);
+        box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+      }
+
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+      }
+    }
+
+    .chat-send-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--purple);
+      color: #fff;
+      border: 0;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .chat-send-btn:hover {
+      background: #6d28d9;
+      transform: scale(1.05);
+    }
+
+    /* RIGHT PANEL DESKTOP */
+    .desktop-right {
+      display: none;
+    }
+
+    .right-inner {
+      position: sticky;
+      top: 24px;
+      padding: 24px 20px;
+    }
+
+    .right-title {
+      margin: 0 0 14px;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .right-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .right-card-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .right-card-text {
+      margin: 5px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* MOBILE BOTTOM NAV */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      margin: 0 auto;
+      max-width: 440px;
+      background: rgba(255, 255, 255, .9);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+    }
+
+    .nav-item {
+      border: 0;
+      background: transparent;
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: color .18s ease, transform .18s ease;
+    }
+
+    .nav-item:hover {
+      color: var(--ink-soft);
+    }
+
+    .nav-item:active {
+      transform: scale(.94);
+    }
+
+    .nav-item[aria-current="page"] {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .nav-item.ia-item[aria-current="page"] {
+      color: var(--purple);
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 104px;
+      transform: translate(-50%, 12px);
+      background: var(--ink);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .24s ease, transform .24s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .favorites-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .fav-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .fav-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .fav-card-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .fav-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .fav-card-category {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .fav-card-action {
+      margin-top: 12px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .fav-card-action:hover {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    @media (min-width: 600px) {
+
+      .profile-header,
+      .profile-content {
+        padding-left: 28px;
+        padding-right: 28px;
+      }
+
+      .bottom-nav {
+        max-width: 600px;
+      }
+    }
+
+    @media (min-width: 1025px) {
+      body {
+        overflow-x: hidden;
+      }
+
+      .shell {
+        grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--right-width);
+        align-items: start;
+      }
+
+      .desktop-sidebar {
+        display: block;
+        min-height: 100vh;
+        border-right: 1px solid var(--line);
+      }
+
+      .main-column {
+        min-width: 0;
+      }
+
+      .desktop-right {
+        display: block;
+        min-height: 100vh;
+        border-left: 1px solid var(--line);
+      }
+
+      .bottom-nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="app">
+    <div class="shell">
+
+      <!-- DESKTOP LEFT SIDEBAR -->
+      <aside class="desktop-sidebar" aria-label="Navegação principal">
+        <div class="sidebar-inner">
+          <div class="sidebar-brand">
+            <span class="brand-mark" aria-hidden="true">G</span>
+            <span class="brand-name">Gruplace</span>
+          </div>
+
+          <nav class="side-nav">
+            <button class="side-nav-item" type="button" data-target="homePage" aria-current="page">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5 12 3l9 7.5"></path>
+                <path d="M5 9.8V21h14V9.8"></path>
+              </svg>
+              Início
+            </button>
+
+            <button class="side-nav-item ia-item" type="button" data-target="conciergePage">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a10 10 0 1 0 10 10H12V2z" />
+                <path d="M12 12 2.1 12.1" />
+                <path d="M12 12l4.3-8.6" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              IA Concierge
+            </button>
+
+            <button class="side-nav-item" type="button" data-target="explorarPage">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="m15 9-2 4.5L8.5 15l2-4.5z" />
+              </svg>
+              Explorar
+            </button>
+
+            <button class="side-nav-item" type="button" data-target="favoritosPage">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20s-7-4.6-7-9.3A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.7C19 15.4 12 20 12 20z"></path>
+              </svg>
+              Favoritos
+            </button>
+
+            <button class="side-nav-item" type="button" data-target="perfilPage">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round">
+                <circle cx="12" cy="9" r="3.4" />
+                <path d="M5 20c1.4-3.2 4-4.6 7-4.6s5.6 1.4 7 4.6" />
+              </svg>
+              Perfil
+            </button>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT COLUMN -->
+      <main class="main-column">
+
+        <!-- HEADER PRINCIPAL -->
+        <header class="profile-header">
+          <div class="header-inner">
+            <div class="profile-header-content">
+              <h1 class="user-greeting" id="userGreeting">Bom dia, Giovanna!</h1>
+
+              <div class="mall-context-pill">
+                <div class="mall-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <div class="mall-info">
+                  <span class="mall-name" id="mallName">Shopping Gruplace</span>
+                  <span class="mall-city" id="mallCity">Florianópolis</span>
+                </div>
+                <button class="btn-change-mall" id="btnChangeMall" type="button"
+                  onclick="showToast('Trocar Shopping')">Trocar</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- CONTAINER DAS PÁGINAS -->
+        <div class="profile-content">
+
+          <!-- PÁGINA: HOME -->
+          <div class="tab-page active" id="homePage">
+            <section aria-label="Boas-vindas">
+              <div class="section-title-group">
+                <h2 class="section-title">Bem-vindo de volta ao Gruplace.</h2>
+                <p class="section-subtitle">Confira o que está acontecendo hoje no seu shopping.</p>
+              </div>
+
+              <div class="mall-hub-card">
+                <div class="mall-hub-header">
+                  <div class="mall-badge-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="4" y="2" width="16" height="20" rx="2" />
+                      <path d="M9 22v-4h6v4" />
+                      <path d="M8 6h.01M16 6h.01M8 10h.01M16 10h.01" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="store-name" style="font-size: 15px;">Shopping Gruplace Demo</div>
+                    <div class="store-sub">Aberto hoje até 22:00 · Florianópolis</div>
+                  </div>
+                </div>
+
+                <div class="mall-hub-actions">
+                  <button class="mall-action-btn" type="button" onclick="showToast('Abrindo Mapa')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+                      <line x1="8" y1="2" x2="8" y2="18" />
+                      <line x1="16" y1="6" x2="16" y2="22" />
+                    </svg>
+                    Ver Mapa
+                  </button>
+
+                  <button class="mall-action-btn" type="button" onclick="showToast('Abrindo Serviços')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="M12 16v-4M12 8h.01" />
+                    </svg>
+                    Serviços & SAC
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section aria-label="Destaques Patrocinados">
+              <div class="section-title-group" style="margin-top: 12px;">
+                <h2 class="section-title">
+                  Destaques Patrocinados
+                  <span class="tag is-sponsored">Patrocinado</span>
+                </h2>
+                <p class="section-subtitle">Eventos especiais, experiências e campanhas de parceiros.</p>
+              </div>
+
+              <div class="feed-cards-grid">
+                <article class="sponsored-card-banner">
+                  <div class="sponsored-banner-header">
+                    <div class="sponsored-banner-title">Diver Ciência</div>
+                    <div class="sponsored-banner-info">
+                      <span class="sponsored-banner-slogan">Onde a curiosidade vira diversão</span>
+                      <span class="sponsored-banner-date">• ATÉ 08/09 •</span>
+                      <div class="sponsored-banner-logo">
+                        <span class="sponsored-banner-logo-icon"></span>
+                        <span>Shopping Gruplace</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style="z-index: 2; margin-top: 10px;">
+                    <button class="cta" style="background: #ffffff; color: #111111;" type="button"
+                      onclick="showToast('Ver detalhes: Diver Ciência')">
+                      Saiba mais sobre a atração
+                    </button>
+                  </div>
+                </article>
+
+                <article class="sponsored-card-hero">
+                  <div class="sponsored-stats-row">
+                    <div class="sponsored-stat-number">
+                      <span>+</span>01
+                    </div>
+                    <div class="sponsored-stat-text">
+                      O <strong>Gruplace</strong> é a experiência digital que conecta consumidores, lojas e shopping
+                      centers.
+                    </div>
+                  </div>
+
+                  <div class="sponsored-about-grid">
+                    <img class="sponsored-about-img"
+                      src="https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&amp;fit=crop&amp;w=600&amp;q=70"
+                      alt="Fachada Shopping">
+                    <div class="sponsored-about-desc">
+                      Uma nova forma de descobrir, explorar e viver tudo o que o shopping oferece — da moda à
+                      gastronomia, do lazer ao entretenimento, das ofertas às experiências que tornam cada visita única.
+                      <br>
+                      <br>
+                      <button class="btn-sponsored-action" type="button"
+                        onclick="showToast('Abrindo história do shopping')">
+                        ↗ Conheça nossa história
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section aria-label="Destaques personalizados">
+              <div class="section-title-group" style="margin-top: 12px;">
+                <h2 class="section-title">Destaques para você</h2>
+                <p class="section-subtitle">Ofertas, novidades, eventos e experiências selecionadas para você.</p>
+              </div>
+
+              <div class="feed-cards-grid">
+                <article class="card">
+                  <div class="card-head">
+                    <span class="store-logo">ZA</span>
+                    <div class="store-meta">
+                      <div class="store-name">Renner · Moda → Página HOME</div>
+                      <div class="store-sub">Recomendado com base nas suas preferências</div>
+                    </div>
+                    <span class="tag">NOVA COLEÇÃO</span>
+                  </div>
+
+                  <img class="cover"
+                    src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&amp;fit=crop&amp;w=960&amp;q=70"
+                    alt="Nova coleção chegou" loading="lazy">
+
+                  <div class="card-body">
+                    <h3 class="card-title">Nova coleção chegou</h3>
+                    <p class="card-text">Peças selecionadas para quem gosta de moda com tecidos respiráveis para a
+                      estação.</p>
+                    <button class="cta" type="button" onclick="showToast('Abrindo: Nova coleção chegou')">Ver
+                      novidade</button>
+                  </div>
+                </article>
+
+                <article class="card">
+                  <div class="card-head">
+                    <span class="store-logo">OU</span>
+                    <div class="store-meta">
+                      <div class="store-name">Outback · Gastronomia → Página HOME </div>
+                      <div class="store-sub">Recomendado com base nas suas preferências</div>
+                    </div>
+                    <span class="tag is-blue">OFERTA RELEVANTE</span>
+                  </div>
+
+                  <img class="cover"
+                    src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&amp;fit=crop&amp;w=960&amp;q=70"
+                    alt="Happy Hour especial com 50% OFF em Chopp" loading="lazy">
+
+                  <div class="card-body">
+                    <h3 class="card-title">Happy Hour especial com 50% OFF em Chopp</h3>
+                    <p class="card-text">Válido para você que frequenta o Shopping Gruplace às quintas-feiras.</p>
+                    <button class="cta" type="button"
+                      onclick="showToast('Abrindo: Happy Hour especial com 50% OFF em Chopp')">Resgatar
+                      Benefício</button>
+                  </div>
+                </article>
+              </div>
+            </section>
+          </div>
+
+          <!-- PÁGINA: IA CONCIERGE -->
+          <div class="tab-page" id="conciergePage">
+            <section class="concierge-hero">
+              <span class="concierge-badge">✨ Assistente Inteligente Gruplace</span>
+              <h2 class="concierge-title">O que você busca hoje?</h2>
+              <p class="concierge-sub">Diga ou fale o que precisa. A IA conecta você diretamente aos produtos, lojas e
+                atrações do shopping.</p>
+
+              <div class="intentions-scroll">
+                <button class="intent-btn" onclick="sendQuickIntention('Quero presente para aniversário até R$ 200')">
+                  🎁 Presente até R$200
+                </button>
+                <button class="intent-btn" onclick="sendQuickIntention('Onde almoçar com opções vegetarianas?')">
+                  🥗 Almoço vegetariano
+                </button>
+                <button class="intent-btn" onclick="sendQuickIntention('Procurando tênis de corrida na promoção')">
+                  👟 Tênis na promoção
+                </button>
+                <button class="intent-btn" onclick="sendQuickIntention('Quais filmes estão passando hoje?')">
+                  🎬 Cinema hoje
+                </button>
+              </div>
+            </section>
+
+            <section class="concierge-chat-card">
+              <div class="chat-messages" id="chatMessages">
+                <div class="chat-msg ai">
+                  <div class="msg-bubble">
+                    Olá, Giovanna! Sou o seu <strong>Assistente Gruplace.</strong> Como posso ajudar na sua visita ao
+                    <strong>Shopping Gruplace Florianópolis</strong> hoje?
+                  </div>
+                  <div class="msg-footer">
+                    <button class="btn-audio-speak" type="button"
+                      onclick="speakText('Olá, Giovanna! Sou o seu Assistente Gruplace. Como posso ajudar na sua visita ao Shopping Gruplace Florianópolis hoje?')">
+                      🔊 Ouvir
+                    </button>
+                    <span class="msg-time">Agora</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="chat-input-area">
+                <input type="text" id="chatInput" class="chat-input" placeholder="Digite ou toque no mic para falar..."
+                  onkeypress="handleKeyPress(event)" />
+
+                <button class="chat-mic-btn" id="micBtn" type="button" onclick="toggleVoiceRecognition()"
+                  title="Falar por voz">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z" />
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                    <line x1="12" y1="19" x2="12" y2="22" />
+                  </svg>
+                </button>
+
+                <button class="chat-send-btn" type="button" onclick="sendMessage()">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                  </svg>
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <!-- PÁGINA: EXPLORAR -->
+          <div class="tab-page" id="explorarPage">
+            <section class="section-for-you" id="explorarSection" aria-label="Explorar novidades e ofertas">
+              <span class="tag is-blue" style="margin-bottom: 8px;">✨ Explorar</span>
+              <div class="section-title-group">
+                <h2 class="section-title">Explorar</h2>
+                <p class="section-subtitle">Conteúdos escolhidos a partir dos seus interesses e das lojas que você
+                  acompanha.</p>
+              </div>
+
+              <div class="feed-cards-grid" id="forYouContainer">
+
+                <!-- CARD PRINCIPAL - FEED ZARA COM BOTÕES ALINHADOS -->
+                <article class="card">
+                  <div class="card-head">
+                    <span class="store-logo">ZA</span>
+                    <div class="store-meta">
+                      <div class="store-name">Zara · Moda → Shopping Gruplace</div>
+                      <div class="store-sub">Recomendado com base nas suas preferências</div>
+                    </div>
+                    <span class="tag">NOVA COLEÇÃO</span>
+                  </div>
+
+                  <img class="cover"
+                    src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&amp;fit=crop&amp;w=960&amp;q=70"
+                    alt="Nova coleção chegou" loading="lazy">
+
+                  <div class="card-body">
+                    <h3 class="card-title">Nova coleção chegou</h3>
+                    <p class="card-text">Peças selecionadas para quem gosta de moda com tecidos respiráveis para a
+                      estação.</p>
+
+                    <!-- Container dos botões perfeitamente alinhados -->
+                    <div class="card-actions-row">
+                      <button class="cta" type="button" onclick="window.location.href='card-experiencia-loja.html'">
+                        Abrir Loja
+                      </button>
+                      <!-- Botão Seguir Dinâmico -->
+                      <button class="btn-follow" id="followBtn" type="button" onclick="toggleFollowStore(this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M3 9l1.5-5h15L21 9"></path>
+                          <path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"></path>
+                          <path d="M9 20v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6"></path>
+                          <path d="M3 9h18"></path>
+                        </svg>
+                        <span id="followText">Seguir</span>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="card">
+                  <div class="card-head">
+                    <span class="store-logo">OU</span>
+                    <div class="store-meta">
+                      <div class="store-name">Outback · Gastronomia → Shopping Gruplace</div>
+                      <div class="store-sub">Recomendado com base nas suas preferências</div>
+                    </div>
+                    <span class="tag is-blue">OFERTA RELEVANTE</span>
+                  </div>
+
+                  <img class="cover"
+                    src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&amp;fit=crop&amp;w=960&amp;q=70"
+                    alt="Happy Hour especial com 50% OFF em Chopp" loading="lazy">
+
+                  <div class="card-body">
+                    <h3 class="card-title">Happy Hour especial com 50% OFF em Chopp</h3>
+                    <p class="card-text">Válido para você que frequenta o Shopping Gruplace às quintas-feiras.</p>
+                    <button class="cta" type="button"
+                      onclick="showToast('Abrindo: Happy Hour especial com 50% OFF em Chopp')">Resgatar
+                      Benefício</button>
+                  </div>
+                </article>
+
+              </div>
+            </section>
+          </div>
+
+          <!-- PÁGINA: FAVORITOS -->
+          <div class="tab-page" id="favoritosPage">
+            <section aria-label="Suas lojas favoritas">
+              <div class="section-title-group">
+                <h2 class="section-title">Lojas Favoritas</h2>
+                <p class="section-subtitle">Acompanhe as novidades das suas lojas preferidas.</p>
+              </div>
+              <div class="favorites-grid" id="favoritesContainer"></div>
+            </section>
+          </div>
+
+          <!-- PÁGINA: PERFIL -->
+          <div class="tab-page" id="perfilPage">
+            <section aria-label="Lojas que você segue">
+              <div class="section-title-group">
+                <h2 class="section-title">
+                  Suas lojas
+                  <a class="view-all-link" onclick="switchPage('favoritosPage')">Ver todas (5)</a>
+                </h2>
+                <p class="section-subtitle">Acompanhe novidades de onde você mais gosta de comprar.</p>
+              </div>
+
+              <div class="stores-scroll" id="storesContainer"></div>
+            </section>
+
+            <section aria-label="Seus interesses personalizados">
+              <div class="section-title-group">
+                <h2 class="section-title">Seus interesses</h2>
+                <p class="section-subtitle">Toque para gerenciar os temas do seu feed.</p>
+              </div>
+
+              <div class="interests-wrap" id="interestsContainer"></div>
+            </section>
+
+            <section aria-label="Sua evolução no ecossistema">
+              <div class="section-title-group">
+                <h2 class="section-title">Sua jornada</h2>
+                <p class="section-subtitle">Evolução do seu engajamento no Gruplace.</p>
+              </div>
+
+              <div class="journey-container">
+                <div class="journey-metrics">
+                  <div>
+                    <div class="metric-number" id="metricCheckins">12</div>
+                    <div class="metric-label">Visitas</div>
+                  </div>
+                  <div>
+                    <div class="metric-number" id="metricSaved">8</div>
+                    <div class="metric-label">Salvos</div>
+                  </div>
+                  <div>
+                    <div class="metric-number" id="metricCoupons">3</div>
+                    <div class="metric-label">Cupons usados</div>
+                  </div>
+                </div>
+
+                <div class="journey-badge-level">
+                  <div class="level-icon">⭐</div>
+                  <div class="level-details">
+                    <div class="level-title">Frequentador VIP — Nível 2</div>
+                    <div class="level-progress-bar">
+                      <div class="level-progress-fill"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+        </div>
+      </main>
+
+      <!-- DESKTOP RIGHT PANEL DINÂMICO -->
+      <aside class="desktop-right" aria-label="Painel lateral">
+        <div class="right-inner" id="rightPanelContent"></div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <button class="nav-item" type="button" data-target="homePage" aria-current="page">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5 12 3l9 7.5" />
+        <path d="M5 9.8V21h14V9.8" />
+      </svg>
+      Home
+    </button>
+
+    <button class="nav-item ia-item" type="button" data-target="conciergePage">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2a10 10 0 1 0 10 10H12V2z" />
+        <path d="M12 12 2.1 12.1" />
+        <path d="M12 12l4.3-8.6" />
+        <circle cx="12" cy="12" r="3" />
+      </svg>
+      Concierge
+    </button>
+
+    <button class="nav-item" type="button" data-target="explorarPage">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round">
+        <circle cx="12" cy="12" r="9" />
+        <path d="m15 9-2 4.5L8.5 15l2-4.5z" />
+      </svg>
+      Explorar
+    </button>
+
+    <button class="nav-item" type="button" data-target="favoritosPage">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20s-7-4.6-7-9.3A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.7C19 15.4 12 20 12 20z" />
+      </svg>
+      Favoritos
+    </button>
+
+    <button class="nav-item" type="button" data-target="perfilPage">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round">
+        <circle cx="12" cy="9" r="3.4" />
+        <path d="M5 20c1.4-3.2 4-4.6 7-4.6s5.6 1.4 7 4.6" />
+      </svg>
+      Perfil
+    </button>
+  </nav>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- JAVASCRIPT CONCIERGE & ENGINE -->
+  <script>
+    const USER_PROFILE = {
+      name: "Giovanna",
+      currentMall: {
+        name: "Shopping Gruplace",
+        city: "Florianópolis"
+      },
+      interests: [
+        { id: "moda", label: "Moda", active: true },
+        { id: "gastronomia", label: "Gastronomia", active: true },
+        { id: "tecnologia", label: "Tecnologia", active: false },
+        { id: "beleza", label: "Beleza", active: true },
+        { id: "eventos", label: "Eventos", active: false }
+      ],
+      followingStores: [
+        { id: "st_1", name: "Zara", category: "Moda", initials: "ZA" },
+        { id: "st_2", name: "Nike Store", category: "Calçados", initials: "NK" },
+        { id: "st_3", name: "Outback", category: "Gastronomia", initials: "OU" },
+        { id: "st_4", name: "Sephora", category: "Beleza", initials: "SP" },
+        { id: "st_5", name: "Apple", category: "Tecnologia", initials: "AP" }
+      ],
+      journey: {
+        checkins: 12,
+        saved: 8,
+        usedCoupons: 3
+      }
+    };
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add("is-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 1800);
+    }
+
+    // Função de alternar estado do botão Seguir / Seguindo com SVG
+    function toggleFollowStore(button) {
+      const textSpan = document.getElementById("followText");
+      const isFollowing = button.classList.toggle("following");
+
+      if (isFollowing) {
+        textSpan.textContent = "Seguindo";
+        showToast("Você agora está seguindo a loja Zara!");
+      } else {
+        textSpan.textContent = "Seguir";
+        showToast("Você deixou de seguir a loja Zara.");
+      }
+    }
+
+    let recognition = null;
+    let isRecording = false;
+
+    if ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      recognition = new SpeechRecognition();
+      recognition.lang = 'pt-BR';
+      recognition.continuous = false;
+      recognition.interimResults = false;
+
+      recognition.onstart = function () {
+        isRecording = true;
+        const micBtn = document.getElementById("micBtn");
+        if (micBtn) micBtn.classList.add("recording");
+        showToast("Ouvindo... Pode falar agora.");
+      };
+
+      recognition.onresult = function (event) {
+        const transcript = event.results[0][0].transcript;
+        const input = document.getElementById("chatInput");
+        if (input) {
+          input.value = transcript;
+        }
+        showToast("Voz reconhecida!");
+        sendMessage();
+      };
+
+      recognition.onerror = function (event) {
+        showToast("Não entendi o áudio. Tente novamente.");
+        stopRecordingState();
+      };
+
+      recognition.onend = function () {
+        stopRecordingState();
+      };
+    }
+
+    function stopRecordingState() {
+      isRecording = false;
+      const micBtn = document.getElementById("micBtn");
+      if (micBtn) micBtn.classList.remove("recording");
+    }
+
+    function toggleVoiceRecognition() {
+      if (!recognition) {
+        showToast("Reconhecimento de voz não suportado neste navegador.");
+        return;
+      }
+      if (isRecording) {
+        recognition.stop();
+      } else {
+        recognition.start();
+      }
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast("Síntese de voz não suportada neste navegador.");
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+
+      const cleanText = text.replace(/[*_#]/g, '');
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.lang = 'pt-BR';
+      utterance.rate = 1.0;
+
+      window.speechSynthesis.speak(utterance);
+      showToast("Reproduzindo áudio...");
+    }
+
+    function getTimeString() {
+      const now = new Date();
+      return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function appendUserMessage(text) {
+      const chatContainer = document.getElementById("chatMessages");
+      const msgDiv = document.createElement("div");
+      msgDiv.className = "chat-msg user";
+      msgDiv.innerHTML = `
+        <div class="msg-bubble">${escapeHtml(text)}</div>
+        <div class="msg-footer">
+          <span class="msg-time">${getTimeString()}</span>
+        </div>
+      `;
+      chatContainer.appendChild(msgDiv);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    function appendAIMessage(htmlContent, rawTextForSpeech) {
+      const chatContainer = document.getElementById("chatMessages");
+      const msgDiv = document.createElement("div");
+      msgDiv.className = "chat-msg ai";
+
+      const speechAttr = escapeHtml(rawTextForSpeech || "").replace(/"/g, '&quot;');
+
+      msgDiv.innerHTML = `
+        <div class="msg-bubble">${htmlContent}</div>
+        <div class="msg-footer">
+          <button class="btn-audio-speak" type="button" onclick="speakText('${speechAttr}')">
+            🔊 Ouvir
+          </button>
+          <span class="msg-time">${getTimeString()}</span>
+        </div>
+      `;
+      chatContainer.appendChild(msgDiv);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function processIntention(text) {
+      const query = text.toLowerCase();
+      let responseText = "";
+      let speakableText = "";
+      let recommendations = [];
+
+      if (query.includes("presente") || query.includes("200")) {
+        responseText = "Encontrei ótimas opções de presentes até R$ 200 disponíveis nas lojas do **Shopping Gruplace**:";
+        speakableText = "Encontrei ótimas opções de presentes até duzentos reais nas lojas do Shopping Gruplace.";
+        recommendations = [
+          { name: "Perfume Black Eau de Toilette", store: "Zara · L1", price: "R$ 179,00", img: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=150&q=80" },
+          { name: "Kit Lip Glow Specialist", store: "Sephora · L2", price: "R$ 149,00", img: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=150&q=80" }
+        ];
+      } else if (query.includes("almoço") || query.includes("vegetariana") || query.includes("comer")) {
+        responseText = "Para um excelente almoço saudável ou vegetariano no shopping, recomendo:";
+        speakableText = "Para um excelente almoço saudável ou vegetariano no shopping, recomendo o Bowl Proteico na Greenlife e Massa ao Pesto na Spaghetto.";
+        recommendations = [
+          { name: "Bowl Proteico de Cogumelos", store: "Greenlife Café · Praça de Alimentação", price: "R$ 42,00", img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=150&q=80" },
+          { name: "Massa Artesanal ao Pesto", store: "Spaghetto · L2", price: "R$ 48,00", img: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=150&q=80" }
+        ];
+      } else if (query.includes("tênis") || query.includes("promoção") || query.includes("corrida")) {
+        responseText = "Estas são as melhores ofertas ativas em calçados esportivos hoje:";
+        speakableText = "Confira a oferta do Tênis Air Zoom Speed com trinta por cento de desconto na Nike Store.";
+        recommendations = [
+          { name: "Tênis Air Zoom Speed (30% OFF)", store: "Nike Store · L1", price: "R$ 399,00", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=150&q=80" }
+        ];
+      } else if (query.includes("cinema") || query.includes("filme")) {
+        responseText = "Confira os principais destaques em cartaz no Cinemark do Shopping Gruplace:";
+        speakableText = "No cinema, temos Aventura Intergaláctica em três D com sessões no final da tarde e noite.";
+        recommendations = [
+          { name: "Aventura Intergaláctica 3D", store: "Cinemark · L3", price: "Sessões: 16:30 | 19:00 | 21:30", img: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=150&q=80" }
+        ];
+      } else {
+        responseText = `Entendi que você busca por "${text}". Mapeei as seguintes lojas relevantes no Shopping Gruplace para você conferir:`;
+        speakableText = `Entendi que você busca por ${text}. Mapeei lojas relevantes no Shopping Gruplace para você conferir.`;
+        recommendations = [
+          { name: "Atendimento Personalizado Zara", store: "Zara · L1", price: "Piso Térreo", img: "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=150&q=80" },
+          { name: "Consultoria Sephora Beauty", store: "Sephora · L2", price: "Piso 2", img: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=150&q=80" }
+        ];
+      }
+
+      let cardsHtml = "";
+      if (recommendations.length > 0) {
+        cardsHtml = `<div class="ai-recommendation-box">` + recommendations.map(item => `
+          <div class="ai-item-card">
+            <img src="${item.img}" class="ai-item-img" alt="${item.name}">
+            <div class="ai-item-info">
+              <h4 class="ai-item-title">${item.name}</h4>
+              <p class="ai-item-sub">${item.store} • <strong>${item.price}</strong></p>
+            </div>
+            <div class="ai-item-actions-group">
+              <button class="btn-audio-speak" type="button" onclick="speakText('${item.name} por ${item.price} na ${item.store}')">🔊</button>
+              <button class="ai-item-action" onclick="showToast('Ir até ${item.store}')">Ver no Mapa</button>
+            </div>
+          </div>
+        `).join('') + `</div>`;
+      }
+
+      setTimeout(() => {
+        appendAIMessage(responseText + cardsHtml, speakableText);
+      }, 600);
+    }
+
+    function sendMessage() {
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      appendUserMessage(text);
+      input.value = "";
+      processIntention(text);
+    }
+
+    function sendQuickIntention(text) {
+      appendUserMessage(text);
+      processIntention(text);
+    }
+
+    function handleKeyPress(e) {
+      if (e.key === 'Enter') {
+        sendMessage();
+      }
+    }
+
+    function updateRightPanel(targetId) {
+      const rightPanelContent = document.getElementById("rightPanelContent");
+      if (!rightPanelContent) return;
+
+      if (targetId === "conciergePage") {
+        rightPanelContent.innerHTML = `
+          <h2 class="right-title">IA Concierge</h2>
+          <div class="right-card">
+            <h3 class="right-card-title">Intenções Mapeadas</h3>
+            <p class="right-card-text">Sua IA cruza dados do Shopping Gruplace em tempo real para encontrar produtos no estoque físico.</p>
+          </div>
+          <div class="right-card">
+            <h3 class="right-card-title">Rota Inteligente</h3>
+            <p class="right-card-text">Ao escolher os produtos no chat, traçamos o caminho mais rápido entre as lojas selecionadas.</p>
+          </div>
+        `;
+      } else if (targetId === "explorarPage") {
+        rightPanelContent.innerHTML = `
+          <h2 class="right-title">Descubra</h2>
+          <div class="right-card">
+            <h3 class="right-card-title">Explore o que acontece ao seu redor</h3>
+            <p class="right-card-text">Encontre novas lojas, ofertas, experiências e lugares para descobrir nos seus shoppings favoritos.</p>
+          </div>
+        `;
+      } else if (targetId === "perfilPage") {
+        rightPanelContent.innerHTML = `
+          <h2 class="right-title">Resumo do Perfil</h2>
+          <div class="right-card">
+            <h3 class="right-card-title">Experiência Personalizada</h3>
+            <p class="right-card-text">O Gruplace adapta seus destaques com base na sua navegação pelas lojas de Florianópolis.</p>
+          </div>
+        `;
+      } else {
+        rightPanelContent.innerHTML = `
+          <h2 class="right-title">Seu shopping, do seu jeito</h2>
+          <div class="right-card">
+            <h3 class="right-card-title">Tudo o que importa para você, agora</h3>
+            <p class="right-card-text">Ofertas, novidades, eventos e experiências selecionadas para tornar cada visita mais interessante.</p>
+          </div>
+        `;
+      }
+    }
+
+    function switchPage(targetId) {
+      document.querySelectorAll(".tab-page").forEach(page => page.classList.remove("active"));
+
+      const targetPage = document.getElementById(targetId);
+      if (targetPage) {
+        targetPage.classList.add("active");
+      }
+
+      document.querySelectorAll("[data-target]").forEach(btn => {
+        if (btn.getAttribute("data-target") === targetId) {
+          btn.setAttribute("aria-current", "page");
+        } else {
+          btn.removeAttribute("aria-current");
+        }
+      });
+
+      updateRightPanel(targetId);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderFavoritesSection() {
+      const container = document.getElementById("favoritesContainer");
+      if (!container) return;
+      container.innerHTML = USER_PROFILE.followingStores.map(store => `
+        <article class="fav-card">
+          <div class="fav-card-logo">${store.initials}</div>
+          <h3 class="fav-card-title">${store.name}</h3>
+          <span class="fav-card-category">${store.category}</span>
+          <button class="fav-card-action" type="button" onclick="showToast('Abrindo loja ${store.name}')">
+            Ver Loja
+          </button>
+        </article>
+      `).join('');
+    }
+
+    function renderStoresSection() {
+      const container = document.getElementById("storesContainer");
+      if (!container) return;
+      container.innerHTML = "";
+
+      USER_PROFILE.followingStores.forEach(store => {
+        const div = document.createElement("div");
+        div.className = "store-pill-card";
+        div.innerHTML = `
+          <div class="store-pill-logo">${store.initials}</div>
+          <div class="store-pill-name">${store.name}</div>
+          <div class="store-pill-category">${store.category}</div>
+        `;
+        div.addEventListener("click", () => showToast(`Abrindo perfil da loja ${store.name}`));
+        container.appendChild(div);
+      });
+    }
+
+    function renderInterestsSection() {
+      const container = document.getElementById("interestsContainer");
+      if (!container) return;
+      container.innerHTML = "";
+
+      USER_PROFILE.interests.forEach(interest => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `interest-chip${interest.active ? ' active' : ''}`;
+        btn.innerHTML = `${interest.label} ${interest.active ? '✓' : '+'}`;
+
+        btn.addEventListener("click", () => {
+          interest.active = !interest.active;
+          renderInterestsSection();
+          showToast(`Interesse "${interest.label}" ${interest.active ? 'ativado' : 'removido'}`);
+        });
+
+        container.appendChild(btn);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderStoresSection();
+      renderInterestsSection();
+      renderFavoritesSection();
+
+      switchPage("homePage");
+
+      document.querySelectorAll("[data-target]").forEach(button => {
+        button.addEventListener("click", () => {
+          const target = button.getAttribute("data-target");
+          switchPage(target);
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,115 @@
+.shopping-workspace .workspace-sidebar {
+    background: var(--blue);
+}
+
+.shopping-workspace .workspace-sidebar .wordmark span {
+    color: var(--lime);
+}
+
+.insight-panel {
+    padding: 28px;
+    background: var(--ink);
+    color: #fff;
+}
+
+.insight-panel h2 {
+    max-width: 550px;
+    font-size: 28px;
+    line-height: 1.12;
+    letter-spacing: -1px;
+    margin: 13px 0 25px;
+}
+
+.insight-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.insight-item {
+    padding: 18px;
+    background: #252525;
+    border-radius: 12px;
+    line-height: 1.55;
+    color: #d2d2d2;
+}
+
+.insight-item strong {
+    display: block;
+    color: var(--lime);
+    margin-bottom: 10px;
+}
+
+.map-panel {
+    min-height: 365px;
+    position: relative;
+    overflow: hidden;
+    background: #dbe3e6;
+    background-image: linear-gradient(90deg, rgba(255, 255, 255, .6) 1px, transparent 1px), linear-gradient(rgba(255, 255, 255, .6) 1px, transparent 1px);
+    background-size: 42px 42px;
+}
+
+.map-road {
+    position: absolute;
+    background: #fff;
+    box-shadow: 0 0 0 10px rgba(255, 255, 255, .35);
+}
+
+.map-road.horizontal {
+    left: 0;
+    right: 0;
+    top: 48%;
+    height: 34px;
+    transform: rotate(-10deg);
+}
+
+.map-road.vertical {
+    top: 0;
+    bottom: 0;
+    left: 47%;
+    width: 38px;
+    transform: rotate(8deg);
+}
+
+.map-pin {
+    position: absolute;
+    z-index: 1;
+    padding: 11px;
+    border-radius: 10px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.map-pin:hover {
+    background: var(--blue);
+    transform: translateY(-3px);
+}
+
+.map-pin.one {
+    left: 17%;
+    top: 22%;
+}
+
+.map-pin.two {
+    left: 62%;
+    top: 17%;
+}
+
+.map-pin.three {
+    left: 67%;
+    top: 65%;
+}
+
+.map-pin.four {
+    left: 24%;
+    top: 70%;
+}
+
+@media (max-width:760px) {
+    .insight-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,3003 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>
+    Gruplace — Experiência da Loja
+  </title>
+
+
+  <!-- =======================================================
+       INTER
+       ======================================================= -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+  <style>
+    /* =========================================================
+       VARIABLES
+       ========================================================= */
+
+    :root {
+
+      --body: #f5f4ef;
+
+      --card: #ffffff;
+
+      --line: #e7e5dd;
+
+      --text: #111111;
+
+      --muted: #8a8880;
+
+      --secondary: #4a4a4a;
+
+      --blue: #0a66ff;
+
+      --surface: #ffffff;
+
+      --ink: #111111;
+
+      --blue-light: rgba(10, 102, 255, 0.06);
+
+      --shadow:
+        0 1px 2px rgba(17, 17, 17, 0.04),
+        0 8px 24px rgba(17, 17, 17, 0.04);
+
+    }
+
+
+    /* =========================================================
+       RESET
+       ========================================================= */
+
+    * {
+      box-sizing: border-box;
+    }
+
+
+    html,
+    body {
+
+      margin: 0;
+      padding: 0;
+
+    }
+
+
+    body {
+
+      min-height: 100vh;
+
+      background: var(--body);
+
+      color: var(--text);
+
+      font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    }
+
+
+    button {
+
+      font-family: inherit;
+
+    }
+
+
+    /* =========================================================
+       PAGE
+       ========================================================= */
+
+    .page {
+
+      min-height: 100vh;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      padding: 40px 24px;
+
+    }
+
+
+    /* =========================================================
+       BACKGROUND DEMO
+       ========================================================= */
+
+    .page__content {
+
+      width: 100%;
+
+      max-width: 420px;
+
+    }
+
+
+    .page__title {
+
+      margin: 0 0 8px;
+
+      font-size: 14px;
+
+      font-weight: 600;
+
+    }
+
+
+    .page__description {
+
+      margin: 0;
+
+      color: var(--muted);
+
+      font-size: 12.5px;
+
+      line-height: 1.5;
+
+    }
+
+
+    /* =========================================================
+       MODAL OVERLAY
+       ========================================================= */
+
+    .store-modal {
+
+      position: fixed;
+
+      inset: 0;
+
+      z-index: 1000;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      padding: 24px;
+
+      background:
+        rgba(17, 17, 17, 0.55);
+
+      opacity: 1;
+
+      visibility: visible;
+
+    }
+
+
+    /* =========================================================
+       MODAL PANEL
+       ========================================================= */
+
+    .store-modal__panel {
+
+      width: 100%;
+
+      max-width: 720px;
+
+      height:
+        calc(100vh - 48px);
+
+      max-height:
+        calc(100vh - 48px);
+
+      background: #ffffff;
+
+      border:
+        1px solid var(--line);
+
+      border-radius: 20px;
+
+      box-shadow:
+
+        0 8px 30px rgba(17, 17, 17, 0.12),
+
+        0 24px 70px rgba(17, 17, 17, 0.18);
+
+      overflow: hidden;
+
+      display: flex;
+
+      flex-direction: column;
+
+      animation:
+        modalEnter 0.25s ease both;
+
+    }
+
+
+    @keyframes modalEnter {
+
+      from {
+
+        opacity: 0;
+
+        transform:
+          translateY(12px) scale(0.98);
+
+      }
+
+      to {
+
+        opacity: 1;
+
+        transform:
+          translateY(0) scale(1);
+
+      }
+
+    }
+
+
+    /* =========================================================
+       MODAL HEADER
+       ========================================================= */
+
+    .store-modal__header {
+
+      height: 58px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      padding:
+        0 18px 0 20px;
+
+      border-bottom:
+        1px solid var(--line);
+
+      background: #ffffff;
+
+      flex: 0 0 auto;
+
+    }
+
+
+    .store-modal__eyebrow {
+
+      color: var(--muted);
+
+      font-size: 11px;
+
+      font-weight: 600;
+
+      letter-spacing: 0.08em;
+
+      text-transform: uppercase;
+
+    }
+
+
+    .store-modal__close {
+
+      width: 34px;
+
+      height: 34px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      border: 0;
+
+      border-radius: 999px;
+
+      background: transparent;
+
+      color: #77746d;
+
+      cursor: pointer;
+
+      transition:
+        background 0.15s ease,
+        color 0.15s ease;
+
+    }
+
+
+    .store-modal__close:hover {
+
+      background: #f5f4ef;
+
+      color: #111111;
+
+    }
+
+
+    .store-modal__close svg {
+
+      width: 18px;
+
+      height: 18px;
+
+      stroke: currentColor;
+
+    }
+
+
+    /* =========================================================
+       SCROLL AREA
+       ========================================================= */
+
+    .store-modal__scroll {
+
+      overflow-y: auto;
+
+      flex: 1;
+
+      min-height: 0;
+
+    }
+
+
+    /* =========================================================
+       HERO
+       ========================================================= */
+
+    .store-modal__hero {
+
+      position: relative;
+
+      width: 100%;
+
+      height: 290px;
+
+      overflow: hidden;
+
+      background:
+        linear-gradient(135deg,
+          #d8d6cf,
+          #aaa79f);
+
+    }
+
+
+    .store-modal__hero-image {
+
+      width: 100%;
+
+      height: 100%;
+
+      object-fit: cover;
+
+      display: block;
+
+      opacity: 0.92;
+
+    }
+
+
+    .store-modal__hero-overlay {
+
+      position: absolute;
+
+      inset: 0;
+
+      background:
+        linear-gradient(to top,
+          rgba(0, 0, 0, 0.78),
+          rgba(0, 0, 0, 0.25) 55%,
+          rgba(0, 0, 0, 0.05));
+
+    }
+
+
+    /* =========================================================
+       HERO IDENTITY
+       ========================================================= */
+
+    .store-modal__identity {
+
+      position: absolute;
+
+      left: 22px;
+
+      right: 22px;
+
+      bottom: 22px;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 14px;
+
+      color: #ffffff;
+
+    }
+
+
+    .store-modal__avatar {
+
+      width: 58px;
+
+      height: 58px;
+
+      flex: 0 0 auto;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      background: #111111;
+
+      border:
+        2px solid rgba(255, 255, 255, 0.22);
+
+      border-radius: 15px;
+
+      color: #ffffff;
+
+      font-size: 17px;
+
+      font-weight: 700;
+
+      box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.18);
+
+    }
+
+
+    .store-modal__name {
+
+      margin: 0;
+
+      font-size: 23px;
+
+      font-weight: 700;
+
+      letter-spacing: -0.025em;
+
+      line-height: 1.15;
+
+    }
+
+
+    .store-modal__category {
+
+      margin-top: 4px;
+
+      color:
+        rgba(255, 255, 255, 0.74);
+
+      font-size: 13px;
+
+      font-weight: 400;
+
+    }
+
+
+    /* =========================================================
+       STORE META
+       ========================================================= */
+
+    .store-modal__meta {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      padding:
+        16px 20px 12px;
+
+      flex-wrap: wrap;
+
+    }
+
+
+    .store-modal__meta-item {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      padding:
+        6px 11px;
+
+      border:
+        1px solid var(--line);
+
+      border-radius: 999px;
+
+      background: #f5f4ef;
+
+      color: #4a4a4a;
+
+      font-size: 11.5px;
+
+      font-weight: 500;
+
+    }
+
+
+    .card-actions-row .btn-follow {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 8px;
+
+      margin-left: auto;
+
+      padding: 9px 18px;
+
+      box-sizing: border-box;
+
+      background: var(--surface);
+
+      color: var(--ink);
+
+      border: 1px solid var(--line);
+
+      border-radius: 999px;
+
+      font-size: 13.5px;
+
+      font-weight: 600;
+
+      cursor: pointer;
+
+      transition: all .2s ease;
+
+    }
+
+
+    .card-actions-row .btn-follow:hover {
+
+      background: #f5f4ef;
+
+    }
+
+
+    .card-actions-row .btn-follow.following {
+
+      background: var(--blue-light);
+
+      color: var(--blue);
+
+      border-color: rgba(10, 102, 255, 0.3);
+
+    }
+
+
+    .card-actions-row .btn-follow svg {
+
+      width: 16px;
+
+      height: 16px;
+
+      flex: 0 0 16px;
+
+    }
+
+
+    /* =========================================================
+       TABS
+       ========================================================= */
+
+    .store-modal__tabs {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 2px;
+
+      padding:
+        0 20px;
+
+      border-bottom:
+        1px solid var(--line);
+
+      overflow-x: auto;
+
+      scrollbar-width: none;
+
+    }
+
+
+    .store-modal__tabs::-webkit-scrollbar {
+
+      display: none;
+
+    }
+
+
+    .store-modal__tab {
+
+      position: relative;
+
+      border: 0;
+
+      background: transparent;
+
+      padding:
+        13px 10px;
+
+      color: var(--muted);
+
+      font-size: 12.5px;
+
+      font-weight: 500;
+
+      white-space: nowrap;
+
+      cursor: pointer;
+
+    }
+
+
+    .store-modal__tab::after {
+
+      content: "";
+
+      position: absolute;
+
+      left: 10px;
+
+      right: 10px;
+
+      bottom: -1px;
+
+      height: 2px;
+
+      background: transparent;
+
+      border-radius: 999px;
+
+    }
+
+
+    .store-modal__tab:hover {
+
+      color: #111111;
+
+    }
+
+
+    .store-modal__tab.is-active {
+
+      color: #111111;
+
+      font-weight: 600;
+
+    }
+
+
+    .store-modal__tab.is-active::after {
+
+      background: #111111;
+
+    }
+
+
+    /* =========================================================
+       CONTENT
+       ========================================================= */
+
+    .store-modal__content {
+
+      padding: 22px 20px 26px;
+
+    }
+
+
+    .tab-content {
+
+      display: none;
+
+      animation:
+        contentEnter 0.18s ease both;
+
+    }
+
+
+    .tab-content.is-active {
+
+      display: block;
+
+    }
+
+
+    @keyframes contentEnter {
+
+      from {
+
+        opacity: 0;
+
+        transform: translateY(4px);
+
+      }
+
+      to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+      }
+
+    }
+
+
+    .section-label {
+
+      margin: 0 0 14px;
+
+      color: var(--muted);
+
+      font-size: 10.5px;
+
+      font-weight: 600;
+
+      letter-spacing: 0.08em;
+
+      text-transform: uppercase;
+
+    }
+
+
+    /* =========================================================
+       PROMOTION GRID
+       ========================================================= */
+
+    .promotion-grid {
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 12px;
+
+    }
+
+
+    .promotion-card {
+
+      padding: 15px;
+
+      border:
+        1px solid var(--line);
+
+      border-radius: 15px;
+
+      background: #ffffff;
+
+      transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+
+    }
+
+
+    .promotion-card:hover {
+
+      transform: translateY(-2px);
+
+      box-shadow:
+        0 8px 20px rgba(17, 17, 17, 0.06);
+
+    }
+
+
+    .promotion-card__top {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+    }
+
+
+    .promotion-card__discount {
+
+      width: 46px;
+
+      height: 46px;
+
+      flex: 0 0 auto;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      border-radius: 12px;
+
+      background: #f5f4ef;
+
+      color: #111111;
+
+      font-size: 13px;
+
+      font-weight: 700;
+
+    }
+
+
+    .promotion-card__title {
+
+      margin: 0;
+
+      font-size: 13px;
+
+      font-weight: 600;
+
+      line-height: 1.3;
+
+    }
+
+
+    .promotion-card__description {
+
+      margin: 3px 0 0;
+
+      color: var(--muted);
+
+      font-size: 11.5px;
+
+      line-height: 1.4;
+
+    }
+
+
+    /* =========================================================
+       STORE FEED (HORIZONTAL)
+       ========================================================= */
+
+    .store-feed-row {
+
+      display: flex;
+
+      gap: 14px;
+
+      margin-top: 16px;
+
+      padding-bottom: 6px;
+
+      overflow-x: auto;
+
+      scroll-snap-type: x mandatory;
+
+    }
+
+
+    .store-feed-post {
+
+      flex: 0 0 220px;
+
+      display: flex;
+
+      flex-direction: column;
+
+      scroll-snap-align: start;
+
+      overflow: hidden;
+
+      border: 1px solid var(--line);
+
+      border-radius: 16px;
+
+      background: #ffffff;
+
+      box-shadow: var(--shadow);
+
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+
+    }
+
+
+    .store-feed-post:hover {
+
+      transform: translateY(-2px);
+
+      border-color: #dcdad5;
+
+    }
+
+
+    .store-feed-image {
+
+      position: relative;
+
+      aspect-ratio: 1.1 / 1;
+
+      overflow: hidden;
+
+      background: #e8e6e1;
+
+    }
+
+
+    .store-feed-image img {
+
+      display: block;
+
+      width: 100%;
+
+      height: 100%;
+
+      object-fit: cover;
+
+      transition:
+        transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    }
+
+
+    .store-feed-post:hover .store-feed-image img {
+
+      transform: scale(1.03);
+
+    }
+
+
+    .store-feed-tag {
+
+      position: absolute;
+
+      top: 10px;
+
+      left: 10px;
+
+      display: inline-flex;
+
+      align-items: center;
+
+      min-height: 24px;
+
+      padding: 0 9px;
+
+      border:
+        1px solid rgba(255, 255, 255, 0.65);
+
+      border-radius: 999px;
+
+      background: rgba(255, 255, 255, 0.92);
+
+      color: #252525;
+
+      font-size: 9px;
+
+      font-weight: 700;
+
+      letter-spacing: 0.06em;
+
+      box-shadow:
+        0 3px 10px rgba(17, 17, 17, 0.08);
+
+    }
+
+
+    .store-feed-content {
+
+      flex: 1;
+
+      display: flex;
+
+      flex-direction: column;
+
+      padding: 12px 12px 0;
+
+    }
+
+
+    .store-feed-post-title {
+
+      margin: 0;
+
+      color: var(--text);
+
+      font-size: 13px;
+
+      font-weight: 600;
+
+      line-height: 1.3;
+
+    }
+
+
+    .store-feed-description {
+
+      margin: 6px 0 0;
+
+      color: var(--muted);
+
+      font-size: 11px;
+
+      line-height: 1.45;
+
+      display: -webkit-box;
+
+      -webkit-line-clamp: 2;
+
+      -webkit-box-orient: vertical;
+
+      overflow: hidden;
+
+    }
+
+
+    .store-feed-product {
+
+      display: flex;
+
+      align-items: baseline;
+
+      justify-content: space-between;
+
+      gap: 8px;
+
+      margin-top: auto;
+
+      padding-top: 10px;
+
+    }
+
+
+    .store-feed-product-name {
+
+      color: var(--muted);
+
+      font-size: 10px;
+
+      font-weight: 600;
+
+    }
+
+
+    .store-feed-price {
+
+      flex: 0 0 auto;
+
+      color: var(--text);
+
+      font-size: 12px;
+
+      font-weight: 700;
+
+    }
+
+
+    .store-feed-actions {
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, 1fr);
+
+      margin-top: 12px;
+
+      border-top:
+        1px solid var(--line);
+
+    }
+
+
+    .store-feed-action {
+
+      min-height: 40px;
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 5px;
+
+      border: 0;
+
+      background: transparent;
+
+      color: #555550;
+
+      cursor: pointer;
+
+      font: inherit;
+
+      font-size: 9.5px;
+
+      font-weight: 600;
+
+      transition:
+        background 0.18s ease,
+        color 0.18s ease,
+        transform 0.12s ease;
+
+    }
+
+
+    .store-feed-action+.store-feed-action {
+
+      border-left:
+        1px solid var(--line);
+
+    }
+
+
+    .store-feed-action:hover {
+
+      background: #f5f4ef;
+
+      color: #111111;
+
+    }
+
+
+    .store-feed-action:active {
+
+      transform: scale(0.97);
+
+    }
+
+
+    .store-feed-action.is-active {
+
+      color: var(--blue);
+
+      font-weight: 700;
+
+    }
+
+
+    .store-feed-action svg {
+
+      width: 14px;
+
+      height: 14px;
+
+      flex: 0 0 14px;
+
+      stroke: currentColor;
+
+      stroke-width: 1.8;
+
+      stroke-linecap: round;
+
+      stroke-linejoin: round;
+
+    }
+
+
+    .store-feed-action.is-active svg {
+
+      stroke-width: 2.15;
+
+    }
+
+
+    .store-feed-action.share-flash {
+
+      animation: storeFeedShare 0.28s ease;
+
+    }
+
+
+    @keyframes storeFeedShare {
+
+      50% {
+
+        transform: scale(0.96);
+
+      }
+
+    }
+
+
+    .store-feed-toast {
+
+      position: fixed;
+
+      right: 20px;
+
+      bottom: 20px;
+
+      z-index: 1100;
+
+      max-width:
+        calc(100vw - 40px);
+
+      padding: 12px 16px;
+
+      border-radius: 8px;
+
+      background: #111111;
+
+      color: #ffffff;
+
+      font-size: 13px;
+
+      opacity: 0;
+
+      pointer-events: none;
+
+      transform: translateY(8px);
+
+      transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+
+    }
+
+
+    .store-feed-toast.is-visible {
+
+      opacity: 1;
+
+      transform: translateY(0);
+
+    }
+
+
+    @media (max-width: 480px) {
+
+      .store-feed-post {
+
+        flex-basis: 190px;
+
+      }
+
+    }
+
+
+    /* =========================================================
+       COUPON
+       ========================================================= */
+
+    .coupon-card {
+
+      padding: 17px;
+
+      border:
+        1px dashed #d9d6cd;
+
+      border-radius: 15px;
+
+      background: #f5f4ef;
+
+    }
+
+
+    .coupon-card__code {
+
+      color: #0a66ff;
+
+      font-size: 11px;
+
+      font-weight: 700;
+
+      letter-spacing: 0.04em;
+
+    }
+
+
+    .coupon-card__title {
+
+      margin: 5px 0 0;
+
+      font-size: 14px;
+
+      font-weight: 600;
+
+    }
+
+
+    .coupon-card__footer {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 12px;
+
+      margin-top: 15px;
+
+    }
+
+
+    .coupon-card__description {
+
+      margin: 0;
+
+      color: var(--muted);
+
+      font-size: 11.5px;
+
+    }
+
+
+    .coupon-card__button {
+
+      flex: 0 0 auto;
+
+      padding:
+        8px 13px;
+
+      border: 0;
+
+      border-radius: 999px;
+
+      background: #111111;
+
+      color: #ffffff;
+
+      font-size: 11.5px;
+
+      font-weight: 600;
+
+      cursor: pointer;
+
+    }
+
+
+    .coupon-card__button:hover {
+
+      background: #2b2b2b;
+
+    }
+
+
+    /* =========================================================
+       LAUNCH
+       ========================================================= */
+
+    .launch-card {
+
+      flex: 0 0 220px;
+
+      scroll-snap-align: start;
+
+    }
+
+
+    .store-feed-post.launch-card {
+
+      display: flex;
+
+      flex-direction: column;
+
+    }
+
+
+    .store-feed-post.launch-card .store-feed-content {
+
+      flex: 1;
+
+      display: flex;
+
+      flex-direction: column;
+
+    }
+
+
+    .store-feed-post.launch-card .store-feed-actions {
+
+      margin-top: 12px;
+
+    }
+
+
+    .launch-card--summary {
+
+      padding: 17px;
+
+      border:
+        1px solid var(--line);
+
+      border-radius: 15px;
+
+      background: #ffffff;
+
+    }
+
+
+    .launch-row {
+
+      display: flex;
+
+      gap: 14px;
+
+      margin-top: 16px;
+
+      padding-bottom: 6px;
+
+      overflow-x: auto;
+
+      scroll-snap-type: x mandatory;
+
+    }
+
+
+    .launch-card__tag {
+
+      display: inline-flex;
+
+      padding:
+        5px 9px;
+
+      border-radius: 999px;
+
+      background:
+        rgba(10, 102, 255, 0.06);
+
+      border:
+        1px solid rgba(10, 102, 255, 0.18);
+
+      color: #0a66ff;
+
+      font-size: 10px;
+
+      font-weight: 600;
+
+      text-transform: uppercase;
+
+    }
+
+
+    .launch-card__title {
+
+      margin: 11px 0 0;
+
+      font-size: 15px;
+
+      font-weight: 650;
+
+    }
+
+
+    .launch-card__description {
+
+      margin: 5px 0 0;
+
+      color: var(--secondary);
+
+      font-size: 12.5px;
+
+      line-height: 1.5;
+
+    }
+
+
+    /* =========================================================
+       EVENT
+       ========================================================= */
+
+    .event-card {
+
+      padding: 17px;
+
+      border:
+        1px solid var(--line);
+
+      border-radius: 15px;
+
+      background: #ffffff;
+
+    }
+
+
+    .event-card__date {
+
+      color: var(--muted);
+
+      font-size: 11px;
+
+      font-weight: 500;
+
+    }
+
+
+    .event-card__title {
+
+      margin: 5px 0 0;
+
+      font-size: 14px;
+
+      font-weight: 650;
+
+    }
+
+
+    .event-card__description {
+
+      margin: 4px 0 0;
+
+      color: var(--muted);
+
+      font-size: 11.5px;
+
+      line-height: 1.4;
+
+    }
+
+
+    /* =========================================================
+       MOBILE
+       ========================================================= */
+
+    @media (max-width: 600px) {
+
+      .page {
+
+        padding: 20px 12px;
+
+      }
+
+
+      .store-modal {
+
+        padding: 10px;
+
+        align-items: flex-end;
+
+      }
+
+
+      .store-modal__panel {
+
+        height:
+          calc(100vh - 20px);
+
+        max-height:
+          calc(100vh - 20px);
+
+        border-radius:
+          18px 18px 12px 12px;
+
+      }
+
+
+      .store-modal__hero {
+
+        height: 230px;
+
+      }
+
+
+      .store-modal__identity {
+
+        left: 16px;
+
+        right: 16px;
+
+        bottom: 17px;
+
+      }
+
+
+      .store-modal__avatar {
+
+        width: 50px;
+
+        height: 50px;
+
+        border-radius: 13px;
+
+      }
+
+
+      .store-modal__name {
+
+        font-size: 20px;
+
+      }
+
+
+      .store-modal__meta {
+
+        padding:
+          14px 16px 10px;
+
+      }
+
+
+      .store-modal__tabs {
+
+        padding:
+          0 12px;
+
+      }
+
+
+      .store-modal__content {
+
+        padding:
+          18px 16px 22px;
+
+      }
+
+
+      .promotion-grid {
+
+        grid-template-columns:
+          1fr;
+
+      }
+
+    }
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <!-- =======================================================
+       PÁGINA / FUNDO
+       ======================================================= -->
+
+  <main class="page">
+
+    <div class="page__content">
+
+      <p class="page__title">
+        Loja Gruplace
+      </p>
+
+      <p class="page__description">
+        Experiência da loja aberta a partir do card.
+      </p>
+
+    </div>
+
+  </main>
+
+
+  <!-- =======================================================
+       EXPERIÊNCIA DA LOJA
+       ======================================================= -->
+
+  <div class="store-modal" id="storeModal">
+
+    <section class="store-modal__panel" role="dialog" aria-modal="true" aria-labelledby="storeModalTitle">
+
+
+      <!-- ===================================================
+           HEADER
+           =================================================== -->
+
+      <header class="store-modal__header">
+
+        <span class="store-modal__eyebrow">
+          Experiência da Loja
+        </span>
+
+
+        <button class="store-modal__close" id="closeModalBtn" type="button" aria-label="Fechar">
+
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+
+            <path d="M6 6l12 12"></path>
+
+            <path d="M18 6L6 18"></path>
+
+          </svg>
+
+        </button>
+
+      </header>
+
+
+      <!-- ===================================================
+           SCROLL
+           =================================================== -->
+
+      <div class="store-modal__scroll">
+
+
+        <!-- =================================================
+             HERO
+             ================================================= -->
+
+        <div class="store-modal__hero">
+
+          <img class="store-modal__hero-image"
+            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=1200"
+            alt="Interior da Loja Gruplace">
+
+
+          <div class="store-modal__hero-overlay"></div>
+
+
+          <div class="store-modal__identity">
+
+            <div class="store-modal__avatar" aria-hidden="true">
+              LG
+            </div>
+
+
+            <div>
+
+              <h1 class="store-modal__name" id="storeModalTitle">
+                Loja Gruplace
+              </h1>
+
+
+              <p class="store-modal__category">
+                Moda · Lifestyle
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- =================================================
+             META
+             ================================================= -->
+
+        <div class="store-modal__meta card-actions-row">
+
+          <span class="store-modal__meta-item">
+            1.200 seguidores
+          </span>
+
+          <span class="store-modal__meta-item">
+            Piso 1
+          </span>
+
+          <button class="btn-follow" id="followBtn" type="button" onclick="toggleFollowStore(this)"
+            aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9l1.5-5h15L21 9"></path>
+              <path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"></path>
+              <path d="M9 20v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6"></path>
+              <path d="M3 9h18"></path>
+            </svg>
+            <span id="followText">Seguir</span>
+          </button>
+
+        </div>
+
+
+        <!-- =================================================
+             TABS
+             ================================================= -->
+
+        <nav class="store-modal__tabs" aria-label="Abas da loja">
+
+          <button class="store-modal__tab is-active" data-tab="promocoes" type="button">
+            Promoções
+          </button>
+
+
+          <button class="store-modal__tab" data-tab="cupons" type="button">
+            Cupons
+          </button>
+
+
+          <button class="store-modal__tab" data-tab="lancamentos" type="button">
+            Lançamentos
+          </button>
+
+
+          <button class="store-modal__tab" data-tab="eventos" type="button">
+            Eventos
+          </button>
+
+        </nav>
+
+
+        <!-- =================================================
+             CONTENT
+             ================================================= -->
+
+        <div class="store-modal__content">
+
+
+          <!-- ===============================================
+               PROMOÇÕES
+               =============================================== -->
+
+          <section class="tab-content is-active" id="tab-promocoes">
+
+            <p class="section-label">
+              Destaques da Semana
+            </p>
+
+
+            <div class="promotion-grid">
+
+
+              <article class="promotion-card">
+
+                <div class="promotion-card__top">
+
+                  <div class="promotion-card__discount">
+                    30%
+                  </div>
+
+
+                  <div>
+
+                    <h3 class="promotion-card__title">
+                      Coleção Outono
+                    </h3>
+
+
+                    <p class="promotion-card__description">
+                      Em peças selecionadas
+                    </p>
+
+                  </div>
+
+                </div>
+
+              </article>
+
+
+              <article class="promotion-card">
+
+                <div class="promotion-card__top">
+
+                  <div class="promotion-card__discount">
+                    2x
+                  </div>
+
+
+                  <div>
+
+                    <h3 class="promotion-card__title">
+                      Pontos em Dobro
+                    </h3>
+
+
+                    <p class="promotion-card__description">
+                      Para clientes cadastrados
+                    </p>
+
+                  </div>
+
+                </div>
+
+              </article>
+
+
+              <article class="promotion-card">
+
+                <div class="promotion-card__top">
+
+                  <div class="promotion-card__discount">
+                    40%
+                  </div>
+
+
+                  <div>
+
+                    <h3 class="promotion-card__title">
+                      Selecionados
+                    </h3>
+
+
+                    <p class="promotion-card__description">
+                      Oferta por tempo limitado
+                    </p>
+
+                  </div>
+
+                </div>
+
+              </article>
+
+
+              <article class="promotion-card">
+
+                <div class="promotion-card__top">
+
+                  <div class="promotion-card__discount">
+                    NEW
+                  </div>
+
+
+                  <div>
+
+                    <h3 class="promotion-card__title">
+                      Novidades
+                    </h3>
+
+
+                    <p class="promotion-card__description">
+                      Peças recém-chegadas
+                    </p>
+
+                  </div>
+
+                </div>
+
+              </article>
+
+            </div>
+
+
+            <!-- =============================================
+                 FEED DA LOJA (HORIZONTAL) - promocoes
+                 ============================================= -->
+
+            <!-- INICIO CARD 1 - promocoes -->
+            <div class="store-feed-row">
+
+              <article class="store-feed-post" data-post-id="store-post-promo">
+
+                <div class="store-feed-image">
+
+                  <img
+                    src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                    alt="Promoção da loja" loading="lazy">
+
+                  <span class="store-feed-tag">
+                    PROMOÇÃO
+                  </span>
+
+                </div>
+
+                <div class="store-feed-content">
+
+                  <h1 class="store-feed-post-title">
+                    Últimas peças em estoque - promocoes
+                  </h1>
+
+                  <p class="store-feed-description">
+                    As peças mais desejadas estão acabando. Garanta seus favoritos antes que o estoque termine.
+                  </p>
+
+                  <div class="store-feed-product">
+
+                    <span class="store-feed-product-name">
+                      Oferta especial
+                    </span>
+
+                    <span class="store-feed-price">
+                      <s>R$ 189</s> por R$ 149
+                    </span>
+
+                  </div>
+
+
+                  <div class="store-feed-actions">
+
+                    <button class="store-feed-action" type="button" data-post-action="like" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                          d="M20.8 8.9c0 5-8.8 10-8.8 10s-8.8-5-8.8-10A4.7 4.7 0 0 1 8 4.2c1.5 0 3 .7 4 2 1-1.3 2.5-2 4-2a4.7 4.7 0 0 1 4.8 4.7Z">
+                        </path>
+                      </svg>
+                      <span>Curtir</span>
+                    </button>
+
+                    <button class="store-feed-action" type="button" data-post-action="save" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.4L6 21V4.8Z"></path>
+                      </svg>
+                      <span>Salvar</span>
+                    </button>
+
+                    <button class="store-feed-action" type="button" data-post-action="share" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="18" cy="5" r="2.5"></circle>
+                        <circle cx="6" cy="12" r="2.5"></circle>
+                        <circle cx="18" cy="19" r="2.5"></circle>
+                        <path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"></path>
+                      </svg>
+                      <span>Compartilhar</span>
+                    </button>
+
+                  </div>
+
+                </div>
+
+              </article>
+
+              <!-- INICIO CARD 2 - promocoes -->
+              <article class="store-feed-post" data-post-id="store-post-lancamento">
+
+                <div class="store-feed-image">
+
+                  <img <img
+                    src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&amp;w=800&amp;auto=format&amp;fit=crop"
+                    alt="Look Nova Coleção">
+
+                  <span class="store-feed-tag">
+                    OFERTA
+                  </span>
+
+                </div>
+
+                <div class="store-feed-content">
+
+                  <h1 class="store-feed-post-title">
+                    Novos lançamentos em promoção
+                  </h1>
+
+                  <p class="store-feed-description">
+                    A nova coleção acabou de chegar com condições especiais. Aproveite para garantir seus favoritos
+                    enquanto a oferta estiver disponível.
+                  </p>
+
+                  <div class="store-feed-product">
+
+                    <span class="store-feed-product-name">
+                      Oferta especial
+                    </span>
+
+                    <span class="store-feed-price">
+
+                      A partir de R$ 219
+                    </span>
+
+                  </div>
+
+
+                  <div class="store-feed-actions">
+
+                    <button class="store-feed-action" type="button" data-post-action="like" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                          d="M20.8 8.9c0 5-8.8 10-8.8 10s-8.8-5-8.8-10A4.7 4.7 0 0 1 8 4.2c1.5 0 3 .7 4 2 1-1.3 2.5-2 4-2a4.7 4.7 0 0 1 4.8 4.7Z">
+                        </path>
+                      </svg>
+                      <span>Curtir</span>
+                    </button>
+
+                    <button class="store-feed-action" type="button" data-post-action="save" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.4L6 21V4.8Z"></path>
+                      </svg>
+                      <span>Salvar</span>
+                    </button>
+
+                    <button class="store-feed-action" type="button" data-post-action="share" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="18" cy="5" r="2.5"></circle>
+                        <circle cx="6" cy="12" r="2.5"></circle>
+                        <circle cx="18" cy="19" r="2.5"></circle>
+                        <path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"></path>
+                      </svg>
+                      <span>Compartilhar</span>
+                    </button>
+
+                  </div>
+
+                </div>
+
+              </article>
+
+
+              <!-- INICIO CARD 3 - promocoes -->
+              <article class="store-feed-post" data-post-id="store-post-lancamento">
+
+                <div class="store-feed-image">
+
+                  <img
+                    src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                    alt="Novidades da loja" loading="lazy">
+
+                  <span class="store-feed-tag">
+                    PROMOÇÃO
+                  </span>
+
+                </div>
+
+                <div class="store-feed-content">
+
+                  <h1 class="store-feed-post-title">
+                    Preço especial por tempo limitado
+                  </h1>
+
+                  <p class="store-feed-description">
+                    Escolha seus favoritos da coleção com uma condição especial. Aproveite enquanto a oferta estiver
+                    disponível.
+                  </p>
+
+                  <div class="store-feed-product">
+
+                    <span class="store-feed-product-name">
+                      Nova coleção
+                    </span>
+
+                    <span class="store-feed-price">
+                      <s>R$ 250</s> por R$ 189
+
+
+                    </span>
+
+                  </div>
+
+
+                  <div class="store-feed-actions">
+
+                    <button class="store-feed-action" type="button" data-post-action="like" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                          d="M20.8 8.9c0 5-8.8 10-8.8 10s-8.8-5-8.8-10A4.7 4.7 0 0 1 8 4.2c1.5 0 3 .7 4 2 1-1.3 2.5-2 4-2a4.7 4.7 0 0 1 4.8 4.7Z">
+                        </path>
+                      </svg>
+                      <span>Curtir</span>
+                    </button>
+
+                    <button class="store-feed-action" type="button" data-post-action="save" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.4L6 21V4.8Z"></path>
+                      </svg>
+                      <span>Salvar</span>
+                    </button>
+
+                    <button class="store-feed-action" type="button" data-post-action="share" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="18" cy="5" r="2.5"></circle>
+                        <circle cx="6" cy="12" r="2.5"></circle>
+                        <circle cx="18" cy="19" r="2.5"></circle>
+                        <path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"></path>
+                      </svg>
+                      <span>Compartilhar</span>
+                    </button>
+
+                  </div>
+
+                </div>
+
+              </article>
+
+              <!-- INICIO CARD 4 - promocoes -->
+
+              <article class="store-feed-post" data-post-id="store-post-ultimas-unidades">
+
+                <div class="store-feed-image">
+
+                  <img
+                    src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                    alt="Últimas unidades da loja" loading="lazy">
+
+                  <span class="store-feed-tag">
+                    ÚLTIMAS UNIDADES
+                  </span>
+
+                </div>
+
+                <div class="store-feed-content">
+
+                  <h1 class="store-feed-post-title">
+                    Aproveite antes que acabe
+                  </h1>
+
+                  <p class="store-feed-description">
+                    Itens com estoque limitado e prontos pra sair. Aproveite antes que acabem.
+                  </p>
+
+                  <div class="store-feed-product">
+
+                    <span class="store-feed-product-name">
+                      Estoque limitado
+                    </span>
+
+                    <span class="store-feed-price">
+                      <s>R$ 190</s> por R$ 159
+                    </span>
+
+                  </div>
+
+
+                  <div class="store-feed-actions">
+
+                    <button class="store-feed-action" type="button" data-post-action="like" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                          d="M20.8 8.9c0 5-8.8 10-8.8 10s-8.8-5-8.8-10A4.7 4.7 0 0 1 8 4.2c1.5 0 3 .7 4 2 1-1.3 2.5-2 4-2a4.7 4.7 0 0 1 4.8 4.7Z">
+                        </path>
+                      </svg>
+                      <span>Curtir</span>
+                    </button>
+
+                    <button class="store-feed-action" type="button" data-post-action="save" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.4L6 21V4.8Z"></path>
+                      </svg>
+                      <span>Salvar</span>
+                    </button>
+
+                    <button class="store-feed-action" type="button" data-post-action="share" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="18" cy="5" r="2.5"></circle>
+                        <circle cx="6" cy="12" r="2.5"></circle>
+                        <circle cx="18" cy="19" r="2.5"></circle>
+                        <path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"></path>
+                      </svg>
+                      <span>Compartilhar</span>
+                    </button>
+
+                  </div>
+
+                </div>
+
+              </article>
+
+            </div>
+
+          </section>
+
+
+          <!-- ===============================================
+               CUPONS
+               =============================================== -->
+
+          <section class="tab-content" id="tab-cupons">
+
+            <p class="section-label">
+              Cupons Disponíveis
+            </p>
+
+
+            <article class="coupon-card">
+
+              <div class="coupon-card__code">
+                PRIMEIRACOMPRA
+              </div>
+
+
+              <h3 class="coupon-card__title">
+                10% OFF em qualquer item
+              </h3>
+
+
+              <div class="coupon-card__footer">
+
+                <p class="coupon-card__description">
+                  Válido para clientes cadastrados.
+                </p>
+
+
+                <button class="coupon-card__button" type="button" id="couponBtn">
+                  Resgatar
+                </button>
+
+              </div>
+
+            </article>
+
+          </section>
+
+
+          <!-- ===============================================
+               LANÇAMENTOS
+               =============================================== -->
+
+          <section class="tab-content" id="tab-lancamentos">
+
+            <p class="section-label">
+              Nova Coleção
+            </p>
+
+
+            <div class="launch-row launch-row--summary">
+
+              <article class="launch-card launch-card--summary">
+
+                <span class="launch-card__tag">
+                  Lançamento
+                </span>
+
+
+                <h3 class="launch-card__title">
+                  Coleção Primavera / Verão
+                </h3>
+
+
+                <p class="launch-card__description">
+                  Conheça as peças recém-chegadas à Loja Gruplace e descubra as novidades disponíveis no Piso 1.
+                </p>
+
+              </article>
+
+
+              <article class="launch-card launch-card--summary">
+
+                <span class="launch-card__tag">
+                  Lançamento
+                </span>
+
+
+                <h3 class="launch-card__title">
+                  Linha Essenciais
+                </h3>
+
+
+                <p class="launch-card__description">
+                  Descubra os novos básicos da temporada, pensados para acompanhar todos os seus momentos.
+                </p>
+
+              </article>
+
+
+              <article class="launch-card launch-card--summary">
+
+                <span class="launch-card__tag">
+                  Lançamento
+                </span>
+
+
+                <h3 class="launch-card__title">
+                  Edição Limitada
+                </h3>
+
+
+                <p class="launch-card__description">
+                  Peças exclusivas acabam de chegar à loja. Garanta seus favoritos antes que saiam de cena.
+                </p>
+
+              </article>
+
+
+              <article class="launch-card launch-card--summary">
+
+                <span class="launch-card__tag">
+                  Lançamento
+                </span>
+
+
+                <h3 class="launch-card__title">
+                  Novidades no Piso 1
+                </h3>
+
+
+                <p class="launch-card__description">
+                  Venha conferir as novidades da coleção e encontre seu próximo look na Loja Gruplace.
+                </p>
+
+              </article>
+
+            </div>
+
+            <!-- INICIO CARD 1 - lancamentos -->
+            <div class="launch-row">
+
+              <article class="store-feed-post launch-card" data-post-id="launch-post-colecao">
+
+                <div class="store-feed-image">
+                  <img <img
+                    src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                    alt="Últimas unidades da loja">
+                  <span class="store-feed-tag">LANÇAMENTO</span>
+                </div>
+
+                <div class="store-feed-content">
+                  <h1 class="store-feed-post-title">Seus favoritos com condições especiais</h1>
+                  <p class="store-feed-description">Peças selecionadas da loja com preços especiais para você aproveitar
+                    nesta semana.</p>
+                  <div class="store-feed-product">
+                    <span class="store-feed-product-name">Seleção especial</span>
+                    <span class="store-feed-price">A partir de R$ 189</span>
+                  </div>
+                  <div class="store-feed-actions">
+                    <button class="store-feed-action" type="button" data-post-action="like" aria-pressed="false"><svg
+                        viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                          d="M20.8 8.9c0 5-8.8 10-8.8 10s-8.8-5-8.8-10A4.7 4.7 0 0 1 8 4.2c1.5 0 3 .7 4 2 1-1.3 2.5-2 4-2a4.7 4.7 0 0 1 4.8 4.7Z">
+                        </path>
+                      </svg><span>Curtir</span></button>
+                    <button class="store-feed-action" type="button" data-post-action="save" aria-pressed="false"><svg
+                        viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.4L6 21V4.8Z"></path>
+                      </svg><span>Salvar</span></button>
+                    <button class="store-feed-action" type="button" data-post-action="share" aria-pressed="false"><svg
+                        viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="18" cy="5" r="2.5"></circle>
+                        <circle cx="6" cy="12" r="2.5"></circle>
+                        <circle cx="18" cy="19" r="2.5"></circle>
+                        <path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"></path>
+                      </svg><span>Compartilhar</span></button>
+                  </div>
+                </div>
+
+              </article>
+
+
+              <article class="store-feed-post launch-card" data-post-id="launch-post-essenciais">
+
+                <div class="store-feed-image">
+                  <img
+                    src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                    alt="Novidades da loja" loading="lazy">
+                  <span class="store-feed-tag">NOVIDADE</span>
+                </div>
+
+                <div class="store-feed-content">
+                  <h1 class="store-feed-post-title">Linha Essenciais acaba de chegar</h1>
+                  <p class="store-feed-description">Descubra os novos básicos da temporada e encontre peças para todos
+                    os momentos.</p>
+                  <div class="store-feed-product">
+                    <span class="store-feed-product-name">Linha Essenciais</span>
+                    <span class="store-feed-price">A partir de R$ 219</span>
+                  </div>
+                  <div class="store-feed-actions">
+                    <button class="store-feed-action" type="button" data-post-action="like" aria-pressed="false"><svg
+                        viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                          d="M20.8 8.9c0 5-8.8 10-8.8 10s-8.8-5-8.8-10A4.7 4.7 0 0 1 8 4.2c1.5 0 3 .7 4 2 1-1.3 2.5-2 4-2a4.7 4.7 0 0 1 4.8 4.7Z">
+                        </path>
+                      </svg><span>Curtir</span></button>
+                    <button class="store-feed-action" type="button" data-post-action="save" aria-pressed="false"><svg
+                        viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.4L6 21V4.8Z"></path>
+                      </svg><span>Salvar</span></button>
+                    <button class="store-feed-action" type="button" data-post-action="share" aria-pressed="false"><svg
+                        viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="18" cy="5" r="2.5"></circle>
+                        <circle cx="6" cy="12" r="2.5"></circle>
+                        <circle cx="18" cy="19" r="2.5"></circle>
+                        <path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"></path>
+                      </svg><span>Compartilhar</span></button>
+                  </div>
+                </div>
+
+              </article>
+
+
+              <article class="store-feed-post launch-card" data-post-id="launch-post-limitada">
+
+                <div class="store-feed-image">
+                  <img
+                    src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                    alt="Coleção exclusiva da loja" loading="lazy">
+                  <span class="store-feed-tag">EXCLUSIVO</span>
+                </div>
+
+                <div class="store-feed-content">
+                  <h1 class="store-feed-post-title">Edição limitada para esta temporada</h1>
+                  <p class="store-feed-description">Peças exclusivas acabam de chegar à loja. Garanta seus favoritos
+                    antes que saiam de cena.</p>
+                  <div class="store-feed-product">
+                    <span class="store-feed-product-name">Edição Limitada</span>
+                    <span class="store-feed-price">A partir de R$ 249</span>
+                  </div>
+                  <div class="store-feed-actions">
+                    <button class="store-feed-action" type="button" data-post-action="like" aria-pressed="false"><svg
+                        viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                          d="M20.8 8.9c0 5-8.8 10-8.8 10s-8.8-5-8.8-10A4.7 4.7 0 0 1 8 4.2c1.5 0 3 .7 4 2 1-1.3 2.5-2 4-2a4.7 4.7 0 0 1 4.8 4.7Z">
+                        </path>
+                      </svg><span>Curtir</span></button>
+                    <button class="store-feed-action" type="button" data-post-action="save" aria-pressed="false"><svg
+                        viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.4L6 21V4.8Z"></path>
+                      </svg><span>Salvar</span></button>
+                    <button class="store-feed-action" type="button" data-post-action="share" aria-pressed="false"><svg
+                        viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="18" cy="5" r="2.5"></circle>
+                        <circle cx="6" cy="12" r="2.5"></circle>
+                        <circle cx="18" cy="19" r="2.5"></circle>
+                        <path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"></path>
+                      </svg><span>Compartilhar</span></button>
+                  </div>
+                </div>
+
+              </article>
+
+
+              <article class="store-feed-post launch-card" data-post-id="launch-post-piso-1">
+
+                <div class="store-feed-image">
+                  <img
+                    src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                    alt="Novidades no Piso 1" loading="lazy">
+                  <span class="store-feed-tag">LANÇAMENTO</span>
+                </div>
+
+                <div class="store-feed-content">
+                  <h1 class="store-feed-post-title">Novidades no Piso 1</h1>
+                  <p class="store-feed-description">Venha conferir as novidades da coleção e encontre seu próximo look
+                    na Loja Gruplace.</p>
+                  <div class="store-feed-product">
+                    <span class="store-feed-product-name">Nova coleção</span>
+                    <span class="store-feed-price">A partir de R$ 279</span>
+                  </div>
+                  <div class="store-feed-actions">
+                    <button class="store-feed-action" type="button" data-post-action="like" aria-pressed="false"><svg
+                        viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                          d="M20.8 8.9c0 5-8.8 10-8.8 10s-8.8-5-8.8-10A4.7 4.7 0 0 1 8 4.2c1.5 0 3 .7 4 2 1-1.3 2.5-2 4-2a4.7 4.7 0 0 1 4.8 4.7Z">
+                        </path>
+                      </svg><span>Curtir</span></button>
+                    <button class="store-feed-action" type="button" data-post-action="save" aria-pressed="false"><svg
+                        viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.4L6 21V4.8Z"></path>
+                      </svg><span>Salvar</span></button>
+                    <button class="store-feed-action" type="button" data-post-action="share" aria-pressed="false"><svg
+                        viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="18" cy="5" r="2.5"></circle>
+                        <circle cx="6" cy="12" r="2.5"></circle>
+                        <circle cx="18" cy="19" r="2.5"></circle>
+                        <path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"></path>
+                      </svg><span>Compartilhar</span></button>
+                  </div>
+                </div>
+
+              </article>
+
+            </div>
+
+          </section>
+
+
+          <!-- ===============================================
+               EVENTOS
+               =============================================== -->
+
+          <section class="tab-content" id="tab-eventos">
+
+            <p class="section-label">
+              Próximos Eventos
+            </p>
+
+
+            <article class="event-card">
+
+              <span class="event-card__date">
+                Sábado · 18:00
+              </span>
+
+
+              <h3 class="event-card__title">
+                Workshop de Estilo & Imagem
+              </h3>
+
+
+              <p class="event-card__description">
+                Presencial na loja do Piso 1.
+              </p>
+
+            </article>
+
+          </section>
+
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <div class="store-feed-toast" role="status" aria-live="polite"></div>
+
+
+  <!-- =======================================================
+       JAVASCRIPT
+       ======================================================= -->
+
+  <script>
+
+    // =========================================================
+    // ELEMENTOS
+    // =========================================================
+
+    const modal =
+      document.querySelector("#storeModal");
+
+    const closeModalBtn =
+      document.querySelector("#closeModalBtn");
+
+    const tabButtons =
+      document.querySelectorAll(
+        ".store-modal__tab"
+      );
+
+    const tabContents =
+      document.querySelectorAll(
+        ".tab-content"
+      );
+
+    const couponBtn =
+      document.querySelector("#couponBtn");
+
+
+    // =========================================================
+    // FECHAR MODAL
+    // =========================================================
+
+    function toggleFollowStore(button) {
+
+      const following =
+        button.classList.toggle("following");
+
+      button.setAttribute(
+        "aria-pressed",
+        String(following)
+      );
+
+      button.querySelector("#followText").textContent =
+        following
+          ? "Seguindo"
+          : "Seguir";
+
+    }
+
+    function closeModal() {
+
+      window.history.back();
+
+    }
+
+
+    // =========================================================
+    // BOTÃO X
+    // =========================================================
+
+    closeModalBtn.addEventListener(
+      "click",
+      closeModal
+    );
+
+
+    // =========================================================
+    // ESC
+    // =========================================================
+
+    document.addEventListener(
+      "keydown",
+      (event) => {
+
+        if (
+          event.key === "Escape"
+        ) {
+
+          closeModal();
+
+        }
+
+      }
+    );
+
+
+    // =========================================================
+    // ABAS
+    // =========================================================
+
+    tabButtons.forEach(
+      (button) => {
+
+        button.addEventListener(
+          "click",
+          () => {
+
+            const target =
+              button.dataset.tab;
+
+            const modalScroll =
+              document.querySelector(
+                ".store-modal__scroll"
+              );
+
+            const currentScrollTop =
+              modalScroll?.scrollTop || 0;
+
+
+            // BOTÕES
+
+            tabButtons.forEach(
+              (item) => {
+
+                item.classList.remove(
+                  "is-active"
+                );
+
+              }
+            );
+
+
+            button.classList.add(
+              "is-active"
+            );
+
+
+            // CONTEÚDOS
+
+            tabContents.forEach(
+              (content) => {
+
+                content.classList.remove(
+                  "is-active"
+                );
+
+              }
+            );
+
+
+            const selectedContent =
+              document.querySelector(
+                `#tab-${target}`
+              );
+
+
+            if (selectedContent) {
+
+              selectedContent.classList.add(
+                "is-active"
+              );
+
+              requestAnimationFrame(
+                () => {
+
+                  if (modalScroll) {
+
+                    modalScroll.scrollTop =
+                      currentScrollTop;
+
+                  }
+
+                }
+              );
+
+            }
+
+          }
+        );
+
+      }
+    );
+
+
+    // =========================================================
+    // CUPOM
+    // =========================================================
+
+    couponBtn.addEventListener(
+      "click",
+      () => {
+
+        couponBtn.textContent =
+          "Resgatado";
+
+        couponBtn.style.background =
+          "#f5f4ef";
+
+        couponBtn.style.color =
+          "#111111";
+
+      }
+    );
+
+
+    // =========================================================
+    // FEED DA LOJA (HORIZONTAL)
+    // =========================================================
+
+    const storeFeedToast =
+      document.querySelector(".store-feed-toast");
+
+    const STORE_FEED_LABELS = {
+      like: { off: "Curtir", on: "Curtido" },
+      save: { off: "Salvar", on: "Salvo" },
+      share: { off: "Compartilhar", on: "Compartilhado" }
+    };
+
+
+    function showStoreFeedToast(message) {
+
+      storeFeedToast.textContent =
+        message;
+
+      storeFeedToast.classList.add(
+        "is-visible"
+      );
+
+      window.clearTimeout(
+        showStoreFeedToast.timeout
+      );
+
+      showStoreFeedToast.timeout =
+        window.setTimeout(() => {
+
+          storeFeedToast.classList.remove(
+            "is-visible"
+          );
+
+        }, 2200);
+
+    }
+
+
+    function storeFeedStateKeyFor(action) {
+
+      if (action === "like") return "liked";
+
+      if (action === "save") return "saved";
+
+      if (action === "share") return "shared";
+
+      return null;
+
+    }
+
+
+    function renderStoreFeedAction(button, state) {
+
+      const action =
+        button.dataset.postAction;
+
+      const key =
+        storeFeedStateKeyFor(action);
+
+      if (!key) return;
+
+
+      const active =
+        state[key];
+
+      button.classList.toggle(
+        "is-active",
+        active
+      );
+
+      button.setAttribute(
+        "aria-pressed",
+        String(active)
+      );
+
+      button.querySelector("span").textContent =
+        active
+          ? STORE_FEED_LABELS[action].on
+          : STORE_FEED_LABELS[action].off;
+
+    }
+
+
+    document.querySelectorAll(".store-feed-post").forEach(
+      (post) => {
+
+        const state =
+          { liked: false, saved: false, shared: false };
+
+        const title =
+          post.querySelector(".store-feed-post-title")?.textContent.trim()
+          || document.title;
+
+        const description =
+          post.querySelector(".store-feed-description")?.textContent.trim()
+          || "";
+
+
+        post.querySelectorAll("[data-post-action]").forEach(
+          (button) => {
+
+            renderStoreFeedAction(button, state);
+
+
+            button.addEventListener(
+              "click",
+              async () => {
+
+                const action =
+                  button.dataset.postAction;
+
+                const key =
+                  storeFeedStateKeyFor(action);
+
+
+                if (action === "like" || action === "save") {
+
+                  state[key] = !state[key];
+
+                  renderStoreFeedAction(button, state);
+
+                  return;
+
+                }
+
+
+                button.classList.remove("share-flash");
+
+                void button.offsetWidth;
+
+                button.classList.add("share-flash");
+
+
+                if (state.shared) {
+
+                  state.shared = false;
+
+                  renderStoreFeedAction(button, state);
+
+                  return;
+
+                }
+
+
+                const shareUrl =
+                  window.location.href;
+
+
+                if (navigator.share && window.location.protocol !== "file:") {
+
+                  await navigator.share({
+                    title,
+                    text: description,
+                    url: shareUrl
+                  }).catch(() => { });
+
+                  state.shared = true;
+
+                  renderStoreFeedAction(button, state);
+
+                  return;
+
+                }
+
+
+                try {
+
+                  await navigator.clipboard.writeText(shareUrl);
+
+                  showStoreFeedToast("Link copiado.");
+
+                  state.shared = true;
+
+                  renderStoreFeedAction(button, state);
+
+                } catch {
+
+                  showStoreFeedToast("Copie o endereço desta página para compartilhar.");
+
+                }
+
+              }
+            );
+
+          }
+        );
+
+      }
+    );
+
+  </script>
+
+</body>
+
+</html>

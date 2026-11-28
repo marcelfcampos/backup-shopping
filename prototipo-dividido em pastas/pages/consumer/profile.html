@@ -1,0 +1,76 @@
+<div class="consumer-shell">
+    <header class="app-header container">
+        <a class="wordmark" href="#/consumer/feed">gru<span>place</span></a>
+
+        <nav class="consumer-nav" aria-label="Navegação principal">
+            <a href="#/consumer/feed">Explorar</a>
+            <a href="#/consumer/favorites">Favoritos</a>
+            <a href="#/consumer/profile">Perfil</a>
+        </nav>
+
+        <div class="header-actions">
+            <span class="shopping-switcher">● Shopping Gruplace</span>
+            <button class="outline-button hide-mobile" data-route="/login">Entrar</button>
+            <button class="icon-button" data-route="/profiles" aria-label="Abrir menu">☰</button>
+        </div>
+    </header>
+
+    <main class="container page">
+        <div class="page-heading">
+            <div>
+                <p class="eyebrow">Perfil consumidor</p>
+                <h1>Olá, Marina.</h1>
+            </div>
+            <button class="outline-button" data-route="/profiles">Trocar experiência</button>
+        </div>
+
+        <div class="grid grid-2">
+            <section class="surface workspace-card">
+                <span class="eyebrow">Seu lugar</span>
+                <h2 class="js-profile-shopping">Shopping Gruplace</h2>
+                <p class="muted js-profile-location">Florianópolis · shopping favorito</p>
+                <button class="quiet-button" data-route="/consumer/shopping">Alterar shopping →</button>
+            </section>
+
+            <section class="surface workspace-card">
+                <span class="eyebrow">Seu mapa de interesses</span>
+                <div class="inline-actions" style="flex-wrap:wrap;margin-top:18px" id="profile-interests"></div>
+                <button class="quiet-button" data-route="/consumer/interests" style="margin-top:20px">Editar interesses
+                    →</button>
+            </section>
+        </div>
+
+        <div class="section-title">
+            <h2>Resumo da jornada</h2>
+        </div>
+
+        <div class="stat-grid">
+            <div class="surface stat">
+                <span class="eyebrow">Seguindo</span>
+                <strong id="profile-following">0</strong>
+                <small>lojas</small>
+            </div>
+            <div class="surface stat">
+                <span class="eyebrow">Favoritos</span>
+                <strong id="profile-favorites">0</strong>
+                <small>conteúdos salvos</small>
+            </div>
+            <div class="surface stat">
+                <span class="eyebrow">Interações</span>
+                <strong id="profile-interactions">0</strong>
+                <small>ações nesta sessão</small>
+            </div>
+            <div class="surface stat">
+                <span class="eyebrow">Intenção</span>
+                <strong id="profile-intent">1</strong>
+                <small>visitas demonstradas</small>
+            </div>
+        </div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegação inferior">
+        <button data-route="/consumer/feed">⌂<br>Explorar</button>
+        <button data-route="/consumer/favorites">♡<br>Favoritos</button>
+        <button data-route="/consumer/profile">○<br>Perfil</button>
+    </nav>
+</div>

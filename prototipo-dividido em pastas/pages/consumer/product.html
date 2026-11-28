@@ -1,0 +1,48 @@
+<div class="consumer-shell">
+    <header class="app-header container">
+        <a class="wordmark" href="#/consumer/feed">gru<span>place</span></a>
+
+        <nav class="consumer-nav" aria-label="Navegação principal">
+            <a href="#/consumer/feed">Explorar</a>
+            <a href="#/consumer/favorites">Favoritos</a>
+            <a href="#/consumer/profile">Perfil</a>
+        </nav>
+
+        <div class="header-actions">
+            <span class="shopping-switcher">● Shopping Gruplace</span>
+            <button class="outline-button hide-mobile" data-route="/login">Entrar</button>
+            <button class="icon-button" data-route="/profiles" aria-label="Abrir menu">☰</button>
+        </div>
+    </header>
+
+    <main class="container page">
+        <button class="quiet-button" data-back="true">← Voltar</button>
+
+        <section class="surface detail-hero" style="margin-top:18px">
+            <div class="detail-image">
+                <img src="" alt="Imagem do produto" class="js-product-image">
+            </div>
+
+            <div class="detail-copy">
+                <span class="eyebrow js-product-brand">Loja · Categoria</span>
+                <h1 class="js-product-name">Produto</h1>
+                <strong style="font-size:26px" class="js-product-price">R$ 0</strong>
+                <p class="js-product-description">Descrição do produto.</p>
+                <span class="pill lime js-product-status" style="width:max-content">Disponível</span>
+
+                <div class="inline-actions" style="margin-top:25px">
+                    <button class="primary-button js-product-visit">Visitar loja →</button>
+                    <button class="outline-button js-product-save">□ Salvar produto</button>
+                </div>
+
+                <small class="muted">Disponibilidade sujeita ao estoque da loja. Sem checkout no Gruplace.</small>
+            </div>
+        </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegação inferior">
+        <button data-route="/consumer/feed">⌂<br>Explorar</button>
+        <button data-route="/consumer/favorites">♡<br>Favoritos</button>
+        <button data-route="/consumer/profile">○<br>Perfil</button>
+    </nav>
+</div>

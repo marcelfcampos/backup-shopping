@@ -1,0 +1,52 @@
+<div class="consumer-shell">
+    <header class="app-header container">
+        <a class="wordmark" href="#/consumer/feed">gru<span>place</span></a>
+
+        <nav class="consumer-nav" aria-label="Navegação principal">
+            <a href="#/consumer/feed">Explorar</a>
+            <a href="#/consumer/favorites">Favoritos</a>
+            <a href="#/consumer/profile">Perfil</a>
+        </nav>
+
+        <div class="header-actions">
+            <span class="shopping-switcher">● Shopping Gruplace</span>
+            <button class="outline-button hide-mobile" data-route="/login">Entrar</button>
+            <button class="icon-button" data-route="/profiles" aria-label="Abrir menu">☰</button>
+        </div>
+    </header>
+
+    <main class="container page">
+        <button class="quiet-button" data-back="true">← Voltar</button>
+
+        <section class="surface detail-hero" style="margin-top:18px">
+            <div class="detail-image">
+                <img src="" alt="Capa da publicação" class="js-publication-image">
+            </div>
+
+            <div class="detail-copy">
+                <span class="pill lime js-publication-tag">NOVA COLEÇÃO</span>
+                <h1 class="js-publication-title">Título</h1>
+                <p class="muted js-publication-meta">Loja · Shopping</p>
+                <p class="js-publication-description">Descrição da publicação.</p>
+
+                <div class="inline-actions">
+                    <button class="primary-button js-publication-store">Visitar loja →</button>
+                    <button class="outline-button js-publication-save">Salvar</button>
+                    <button class="icon-button js-publication-share" aria-label="Compartilhar">↗</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-title">
+            <h2>Produtos relacionados</h2>
+        </div>
+
+        <div class="grid grid-3 js-related-products"></div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegação inferior">
+        <button data-route="/consumer/feed">⌂<br>Explorar</button>
+        <button data-route="/consumer/favorites">♡<br>Favoritos</button>
+        <button data-route="/consumer/profile">○<br>Perfil</button>
+    </nav>
+</div>

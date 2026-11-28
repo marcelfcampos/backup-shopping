@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard da Loja — Gruplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --surface: #f4f5f7;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --ink-soft: #475569;
+      --ink-muted: #94a3b8;
+      --line: #e2e8f0;
+
+      --primary: #6366f1;
+      /* Roxo/Violeta corporativo Gruplace */
+      --primary-hover: #4f46e5;
+      --primary-light: rgba(99, 102, 241, 0.08);
+
+      --success: #10b981;
+      --success-light: rgba(16, 185, 129, 0.1);
+      --danger: #ef4444;
+      --danger-light: rgba(239, 68, 68, 0.1);
+
+      --radius-sm: 8px;
+      --radius: 12px;
+      --radius-lg: 16px;
+
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+
+      --sidebar-width: 260px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* Layout Geral */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Fixa */
+    aside.sidebar {
+      width: var(--sidebar-width);
+      background: var(--card);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 50;
+    }
+
+    .sidebar-brand {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .sidebar-nav {
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .nav-section-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      padding: 12px 12px 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-sm);
+      color: var(--ink-soft);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .nav-item.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-item svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Conteúdo Principal */
+    main.main-content {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    header.topbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-title h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .topbar-title p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      display: grid;
+      place-items: center;
+      font-weight: 600;
+      font-size: 13px;
+      color: #334155;
+    }
+
+    .view-container {
+      padding: 32px;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      display: none;
+    }
+
+    .view-container.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Cards e Métricas */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .metric-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .metric-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .metric-value {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 8px 0 4px;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .metric-trend {
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .metric-trend.positive {
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .metric-trend.negative {
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    .card-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .card-box h3 {
+      margin: 0 0 16px;
+      font-size: 15px;
+      font-weight: 650;
+    }
+
+    /* Formulários e Campos */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.is-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      color: var(--ink-soft);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 13.5px;
+      outline: 0;
+      transition: border-color 0.15s;
+    }
+
+    .field textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+      background: var(--card);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Tabelas */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.5px;
+    }
+
+    table.data-table th {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-muted);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    table.data-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-soft);
+    }
+
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .badge.active {
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .badge.inactive {
+      background: #f1f5f9;
+      color: #64748b;
+    }
+
+    /* Gráfico Simulado de Barras */
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      height: 160px;
+      padding-top: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bar {
+      flex: 1;
+      min-width: 16px;
+      height: var(--height);
+      border-radius: 6px 6px 0 0;
+      background: #e0e7ff;
+      transition: height 0.3s ease;
+    }
+
+    .bar.is-current {
+      background: var(--primary);
+    }
+
+    .chart-labels {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 8px;
+      color: var(--ink-muted);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    /* Chat de IA */
+    .chat-wrapper {
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 180px);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background: #fafafa;
+    }
+
+    .message {
+      max-width: 75%;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .message.user {
+      background: var(--primary);
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 2px;
+    }
+
+    .message.ai {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      align-self: flex-start;
+      border-bottom-left-radius: 2px;
+      box-shadow: var(--shadow);
+    }
+
+    .chat-input-area {
+      padding: 16px 20px;
+      background: var(--card);
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 12px;
+    }
+
+    .chat-input {
+      flex: 1;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      outline: none;
+      font-size: 14px;
+      transition: border-color 0.15s;
+    }
+
+    .chat-input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Notificação Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 12px);
+      background: var(--ink);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .24s ease, transform .24s ease;
+      z-index: 100;
+      white-space: nowrap;
+      box-shadow: var(--shadow-md);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .ia-generator-shell {
+      width: 100%;
+      background: #f9fafb;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .ia-generator-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      z-index: 10;
+    }
+
+    .ia-generator-nav {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #6b7280;
+    }
+
+    .ia-generator-nav span {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .ia-generator-nav span.active {
+      color: #1f2937;
+      font-weight: 600;
+      border-bottom-color: #3b82f6;
+    }
+
+    .ia-generator-main {
+      display: flex;
+      min-height: 700px;
+    }
+
+    .ia-generator-sidebar {
+      width: 380px;
+      background: #ffffff;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .ia-generator-tool-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f3f4f6;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .ia-generator-tool-title {
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .ia-generator-tool-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .ia-generator-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #6b7280;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .ia-generator-model-select {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 16px;
+      cursor: pointer;
+      background: #fff;
+      color: #475569;
+    }
+
+    .ia-generator-references-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .ia-generator-references-grid.img-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-bottom: 20px;
+    }
+
+    .ia-generator-references-grid.audio-grid {
+      grid-template-columns: 1fr;
+      margin-bottom: 16px;
+    }
+
+    .ia-generator-ref-box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #6b7280;
+      cursor: pointer;
+      background: #fafafa;
+      text-align: center;
+      min-height: 72px;
+    }
+
+    .ia-generator-ref-box.audio-ref {
+      flex-direction: row;
+      justify-content: flex-start;
+      padding: 10px 14px;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    .ia-generator-ref-box.img-ref {
+      border: 1px dashed var(--line);
+      height: 70px;
+      font-size: 11px;
+    }
+
+    .ia-generator-ref-box:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .ia-generator-ref-box i {
+      font-size: 16px;
+      color: #1f2937;
+    }
+
+    .ia-generator-ref-box.img-ref i {
+      font-size: 14px;
+      margin-bottom: 4px;
+      color: #6b7280;
+    }
+
+    .ia-generator-media-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 16px;
+      background: #fff;
+      font-size: 11px;
+      color: #6b7280;
+      overflow-x: auto;
+    }
+
+    .ia-generator-media-tool-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .ia-generator-media-tool-item:hover {
+      background: #f3f4f6;
+      color: #1f2937;
+    }
+
+    .ia-generator-prompt-box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      resize: none;
+      height: 90px;
+      width: 100%;
+      outline: none;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .ia-generator-prompt-box:focus {
+      border-color: #3b82f6;
+    }
+
+    .ia-generator-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+
+    .ia-generator-switch {
+      position: relative;
+      display: inline-block;
+      width: 36px;
+      height: 20px;
+    }
+
+    .ia-generator-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .ia-generator-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 20px;
+    }
+
+    .ia-generator-slider:before {
+      position: absolute;
+      content: "";
+      height: 14px;
+      width: 14px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+
+    .ia-generator-switch input:checked+.ia-generator-slider {
+      background-color: var(--primary);
+    }
+
+    .ia-generator-switch input:checked+.ia-generator-slider:before {
+      transform: translateX(16px);
+    }
+
+    .ia-generator-controls-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .ia-generator-control-pill {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #6b7280;
+    }
+
+    .ia-generator-auto-select {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 20px;
+      background: #fff;
+      color: #6b7280;
+    }
+
+    .ia-generator-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: auto;
+    }
+
+    .ia-generator-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .ia-generator-content {
+      flex: 1;
+      padding: 30px 40px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .ia-generator-banner-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .ia-generator-banner-title {
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #1f2937;
+    }
+
+    .ia-generator-banner-subtitle {
+      color: #6b7280;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .ia-generator-tutorial-btn {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #1f2937;
+    }
+
+    .ia-generator-preview-card {
+      background: #111827;
+      border-radius: 12px;
+      padding: 20px;
+      color: white;
+      max-width: 650px;
+    }
+
+    .ia-generator-preview-box {
+      background: #1f2937;
+      border-radius: 8px;
+      padding: 15px;
+      font-size: 13px;
+      color: #d1d5db;
+      margin-top: 15px;
+      position: relative;
+      min-height: 120px;
+    }
+
+    .ia-generator-preview-tag {
+      background: #374151;
+      padding: 4px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+
+    .ia-generator-actions {
+      display: flex;
+      gap: 10px;
+      position: absolute;
+      bottom: 15px;
+      right: 15px;
+    }
+
+    .ia-generator-actions i {
+      background: #374151;
+      padding: 6px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      color: white;
+    }
+
+    .ia-generator-community {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ia-generator-community-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ia-generator-community-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .ia-generator-community-link {
+      font-size: 13px;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .ia-generator-grid {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .ia-generator-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      width: 240px;
+      position: relative;
+    }
+
+    .ia-generator-thumb {
+      height: 140px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ia-generator-thumb button {
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .ia-generator-use-btn {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ia-generator-card-info {
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 980px) {
+      .ia-generator-main {
+        flex-direction: column;
+      }
+
+      .ia-generator-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="app-shell">
+    <!-- SIDEBAR FIXA -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">GS</div>
+        <div>
+          <div class="brand-title">Gruplace Store</div>
+          <div style="font-size: 11px; color: var(--ink-muted);">Operação da Loja</div>
+        </div>
+      </div>
+
+      <div class="sidebar-nav">
+        <div class="nav-section-title">Gerenciamento</div>
+        <button class="nav-item active" onclick="switchView('dashboard', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          Dashboard
+        </button>
+        <button class="nav-item" onclick="switchView('minha-loja', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l1.5-5h15L21 9"></path>
+            <path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"></path>
+            <path d="M9 20v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6"></path>
+            <path d="M3 9h18"></path>
+          </svg>
+          Minha Loja
+        </button>
+        <button class="nav-item" onclick="switchView('produtos', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" />
+            <path d="M3.27 6.96L12 12.01l8.73-5.05" />
+            <path d="M12 22.08V12" />
+          </svg>
+          Cadastrar Produtos
+        </button>
+        <button class="nav-item" onclick="switchView('campanhas', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12h3l4 4V8L6 12H3a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1z" />
+            <path d="M10 8l7-4v16l-7-4" />
+            <path d="M19 8c1.3 1.3 1.3 3.7 0 5" />
+          </svg>
+          Campanhas
+        </button>
+        <button class="nav-item" onclick="switchView('metricas', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 17h16"></path>
+            <path d="M7 14V9"></path>
+            <path d="M12 14V5"></path>
+            <path d="M17 14v-7"></path>
+          </svg>
+          Métricas
+        </button>
+        <button class="nav-item" onclick="switchView('cupons', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 8.5V6.5h16v2a2.5 2.5 0 0 0 0 5v2H4v-2a2.5 2.5 0 0 0 0-5z" />
+            <path d="M13 7v10" stroke-dasharray="2 3" />
+          </svg>
+          Cadastrar Cupons
+        </button>
+
+        <div class="nav-section-title">Inteligência & Equipe</div>
+        <button class="nav-item" onclick="switchView('ai', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a10 10 0 1 0 10 10H12V2z" />
+            <path d="M12 12L2.5 9.5" />
+          </svg>
+          Assistente de IA
+        </button>
+
+        <button class="nav-item" onclick="switchView('media-ia', this)">
+          <svg
+            :class="(selected === 'AI') || (page === 'AI' || page === 'textGenerator') ? 'menu-item-icon-active'  :'menu-item-icon-inactive'"
+            width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+            class="menu-item-icon-active">
+            <path
+              d="M18.75 2.42969V7.70424M9.42261 13.673C10.0259 14.4307 10.9562 14.9164 12 14.9164C13.0438 14.9164 13.9742 14.4307 14.5775 13.673M20 12V18.5C20 19.3284 19.3284 20 18.5 20H5.5C4.67157 20 4 19.3284 4 18.5V12C4 7.58172 7.58172 4 12 4C16.4183 4 20 7.58172 20 12Z"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M18.75 2.42969V2.43969M9.50391 9.875L9.50391 9.885M14.4961 9.875V9.885" stroke="currentColor"
+              stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+
+
+
+          Criar Mídia IA
+        </button>
+
+
+        <button class="nav-item" onclick="switchView('gerente', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="9" r="3.4" />
+            <path d="M5 20c1.4-3.2 4-4.6 7-4.6s5.6 1.4 7 4.6" />
+          </svg>
+          Gerente da Loja
+        </button>
+      </div>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1 id="page-title">Indicadores de Vendas</h1>
+          <p id="page-subtitle">Acompanhe o desempenho da sua loja em um só lugar.</p>
+        </div>
+        <div class="user-profile">
+          <div style="text-align: right;">
+            <div style="font-weight: 600; font-size: 13px;">Marina Costa</div>
+            <div style="font-size: 11px; color: var(--ink-muted);">Gerente da Loja</div>
+          </div>
+          <div class="avatar">MC</div>
+        </div>
+      </header>
+
+      <!-- 1. DASHBOARD -->
+      <div id="dashboard" class="view-container active">
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-label">Vendas no mês</div>
+            <div class="metric-value">R$ 48.290</div>
+            <span class="metric-trend positive">↑ +12,8% vs mês ant.</span>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Pedidos</div>
+            <div class="metric-value">384</div>
+            <span class="metric-trend positive">↑ +8,4% esta semana</span>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Ticket Médio</div>
+            <div class="metric-value">R$ 125,75</div>
+            <span class="metric-trend positive">↑ +4,2%</span>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Conversão</div>
+            <div class="metric-value">3,8%</div>
+            <span class="metric-trend positive">+0,6 p.p.</span>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px;">
+          <div class="card-box">
+            <h3>Vendas nos últimos 7 dias</h3>
+            <div class="bar-chart">
+              <span class="bar" style="--height:42%"></span>
+              <span class="bar" style="--height:58%"></span>
+              <span class="bar" style="--height:51%"></span>
+              <span class="bar" style="--height:76%"></span>
+              <span class="bar" style="--height:64%"></span>
+              <span class="bar" style="--height:88%"></span>
+              <span class="bar is-current" style="--height:72%"></span>
+            </div>
+            <div class="chart-labels">
+              <span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Hoje</span>
+            </div>
+          </div>
+          <div class="card-box">
+            <h3>Atividade Recente</h3>
+            <ul
+              style="padding-left: 18px; color: var(--ink-soft); display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+              <li><strong>Novo produto:</strong> Tênis Urban cadastrado (há 18 min)</li>
+              <li><strong>Pedido #2841:</strong> Enviado para Ana Ribeiro (há 1h)</li>
+              <li><strong>Cupom aplicado:</strong> BEMVINDO10 (há 2h)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. MINHA LOJA -->
+      <div id="minha-loja" class="view-container">
+        <div class="card-box">
+          <h3>Informações da Vitrine & Loja</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="store-name">Nome da Loja</label>
+              <input id="store-name" value="Gruplace Store">
+            </div>
+            <div class="field">
+              <label for="store-category">Categoria Principal</label>
+              <select id="store-category">
+                <option>Moda e Acessórios</option>
+                <option>Casa e Decoração</option>
+                <option>Eletrônicos</option>
+              </select>
+            </div>
+            <div class="field is-full">
+              <label for="store-description">Descrição Comercial</label>
+              <textarea
+                id="store-description">Moda urbana para todos os momentos, com curadoria exclusiva e atendimento próximo.</textarea>
+            </div>
+          </div>
+          <button class="btn-primary" style="margin-top: 20px;"
+            onclick="showToast('Informações da loja salvas com sucesso!')">Salvar Alterações</button>
+        </div>
+      </div>
+
+      <!-- 3. CADASTRAR PRODUTOS -->
+      <div id="produtos" class="view-container">
+        <div class="card-box">
+          <h3>Cadastrar Novo Produto na Vitrine</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="product-name">Nome do Produto</label>
+              <input id="product-name" placeholder="Ex.: Tênis Urban Comfort">
+            </div>
+            <div class="field">
+              <label for="product-price">Preço (R$)</label>
+              <input id="product-price" placeholder="0,00">
+            </div>
+            <div class="field">
+              <label for="product-category">Categoria</label>
+              <select id="product-category">
+                <option>Calçados</option>
+                <option>Roupas</option>
+                <option>Acessórios</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="product-stock">Quantidade em Estoque</label>
+              <input id="product-stock" placeholder="0">
+            </div>
+            <div class="field is-full">
+              <label for="product-desc">Detalhes e Descrição</label>
+              <textarea id="product-desc"
+                placeholder="Conte os diferenciais e detalhes que ajudam o cliente na escolha."></textarea>
+            </div>
+          </div>
+          <button class="btn-primary" style="margin-top: 20px;"
+            onclick="showToast('Produto cadastrado com sucesso!')">Salvar e Publicar Produto</button>
+        </div>
+      </div>
+
+      <!-- 4. CAMPANHAS -->
+      <div id="campanhas" class="view-container">
+        <div class="card-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <h3>Campanhas Ativas e Histórico</h3>
+            <button class="btn-primary" onclick="showToast('Modal de nova campanha aberto')">+ Nova Campanha</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Campanha</th>
+                <th>Período</th>
+                <th>Alcance</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Primavera na Loja</strong></td>
+                <td>01 Set - 30 Set</td>
+                <td>12.480 pessoas</td>
+                <td><span class="badge active">Ativa</span></td>
+              </tr>
+              <tr>
+                <td><strong>Frete Grátis</strong></td>
+                <td>15 Ago - 31 Ago</td>
+                <td>8.210 pessoas</td>
+                <td><span class="badge inactive">Encerrada</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 5. MÉTRICAS -->
+      <div id="metricas" class="view-container">
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-label">Visitas na Vitrine</div>
+            <div class="metric-value">10.284</div>
+            <span class="metric-trend positive">+18,2%</span>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Cliques em Ofertas</div>
+            <div class="metric-value">2.841</div>
+            <span class="metric-trend positive">+9,1%</span>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Receita Gerada</div>
+            <div class="metric-value">R$ 48k</div>
+            <span class="metric-trend positive">+12,8%</span>
+          </div>
+        </div>
+        <div class="card-box">
+          <h3>Performance por Canal de Origem</h3>
+          <table class="data-table" style="margin-top: 12px;">
+            <thead>
+              <tr>
+                <th>Canal</th>
+                <th>Visitas</th>
+                <th>Conversão</th>
+                <th>Receita</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Gruplace (Feed Principal)</strong></td>
+                <td>6.840</td>
+                <td>4,2%</td>
+                <td>R$ 31.420</td>
+              </tr>
+              <tr>
+                <td><strong>Instagram Integration</strong></td>
+                <td>2.180</td>
+                <td>3,1%</td>
+                <td>R$ 9.870</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 6. CADASTRAR CUPONS -->
+      <div id="cupons" class="view-container">
+        <div class="card-box">
+          <h3>Cupons de Desconto Ativos</h3>
+          <table class="data-table" style="margin-bottom: 20px;">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Desconto</th>
+                <th>Usos</th>
+                <th>Validade</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>BEMVINDO10</strong></td>
+                <td>10% OFF</td>
+                <td>84 / 100</td>
+                <td>30 Set 2026</td>
+              </tr>
+              <tr>
+                <td><strong>FRETEGRATIS</strong></td>
+                <td>Frete Grátis</td>
+                <td>32 / 50</td>
+                <td>15 Out 2026</td>
+              </tr>
+            </tbody>
+          </table>
+          <h3>Criar Novo Cupom</h3>
+          <div class="form-grid" style="margin-top: 12px;">
+            <div class="field">
+              <label for="cupom-code">Código do Cupom</label>
+              <input id="cupom-code" placeholder="Ex.: OFERTA20">
+            </div>
+            <div class="field">
+              <label for="cupom-desc">Valor / Percentual</label>
+              <input id="cupom-desc" placeholder="Ex.: 20% OFF">
+            </div>
+          </div>
+          <button class="btn-primary" style="margin-top: 16px;"
+            onclick="showToast('Novo cupom criado com sucesso!')">Gerar Cupom</button>
+        </div>
+      </div>
+
+      <!-- 7. ASSISTENTE DE IA -->
+      <div id="ai" class="view-container">
+        <div class="chat-wrapper">
+          <div class="chat-messages" id="chat-messages">
+            <div class="message ai">
+              Olá, Marina! Sou o Assistente de IA da Gruplace Store. Como posso ajudar a otimizar as vendas e a operação
+              da sua loja hoje?
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <input type="text" id="chat-input-field" class="chat-input"
+              placeholder="Ex.: 'Quais produtos devo destacar?' ou 'Crie uma campanha'... "
+              onkeypress="handleChatPress(event)" />
+            <button class="btn-primary" onclick="sendChatMessage()">Enviar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7.1. CRIAR MÍDIA IA -->
+      <div id="media-ia" class="view-container">
+        <div class="ia-generator-shell">
+          <header class="ia-generator-header">
+            <div class="ia-generator-nav">
+              <span id="navImageTab" class="active"><i class="fa-solid fa-image"></i> Imagem</span>
+              <span id="navVideoTab"><i class="fa-solid fa-video"></i> Vídeo</span>
+              <span id="navAudioTab"><i class="fa-solid fa-music"></i> Áudio</span>
+            </div>
+          </header>
+
+          <div class="ia-generator-main">
+            <aside id="sidebarContainer" class="ia-generator-sidebar"></aside>
+            <div class="ia-generator-content" id="contentAreaContainer"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. GERENTE DA LOJA -->
+      <div id="gerente" class="view-container">
+        <div class="card-box">
+          <h3>Equipe com Acesso à Loja</h3>
+          <table class="data-table" style="margin-top: 12px;">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Função</th>
+                <th>Último Acesso</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Marina Costa</strong></td>
+                <td>Proprietária / Gerente</td>
+                <td>Agora</td>
+                <td><span class="badge active">Ativa</span></td>
+              </tr>
+              <tr>
+                <td><strong>Rafael Lima</strong></td>
+                <td>Gerente Assistente</td>
+                <td>Hoje, 09:42</td>
+                <td><span class="badge active">Ativo</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- TOAST DE NOTIFICAÇÃO -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function switchView(viewId, element) {
+      document.querySelectorAll('.view-container').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+
+      document.getElementById(viewId).classList.add('active');
+      element.classList.add('active');
+
+      const titles = {
+        'dashboard': ['Indicadores de Vendas', 'Acompanhe o desempenho da sua loja em um só lugar.'],
+        'minha-loja': ['Minha Loja', 'Mantenha as informações da sua vitrine sempre atualizadas.'],
+        'produtos': ['Cadastrar Produtos', 'Adicione novos itens para a sua vitrine vender mais.'],
+        'campanhas': ['Campanhas', 'Crie ações estratégicas para atrair clientes.'],
+        'metricas': ['Métricas Avançadas', 'Entenda o que está impulsionando suas vendas.'],
+        'cupons': ['Cadastrar Cupons', 'Ofereça benefícios exclusivos para acelerar conversões.'],
+        'ai': ['Assistente de IA', 'Consultoria inteligente baseada nos dados da sua operação.'],
+        'media-ia': ['Criar Mídia IA', 'Crie imagens, vídeos e áudios para sua loja com inteligência artificial.'],
+        'gerente': ['Gerente da Loja', 'Gerencie acessos e responsabilidades da equipe operacional.']
+      };
+
+      if (titles[viewId]) {
+        document.getElementById('page-title').textContent = titles[viewId][0];
+        document.getElementById('page-subtitle').textContent = titles[viewId][1];
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('is-visible');
+      setTimeout(() => toast.classList.remove('is-visible'), 2000);
+    }
+
+    function sendChatMessage() {
+      const inputField = document.getElementById('chat-input-field');
+      const text = inputField.value.trim();
+      if (!text) return;
+
+      const chatContainer = document.getElementById('chat-messages');
+
+      const userMsg = document.createElement('div');
+      userMsg.className = 'message user';
+      userMsg.textContent = text;
+      chatContainer.appendChild(userMsg);
+
+      inputField.value = '';
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+
+      setTimeout(() => {
+        const aiMsg = document.createElement('div');
+        aiMsg.className = 'message ai';
+
+        const lower = text.toLowerCase();
+        if (lower.includes('produto') || lower.includes('destacar')) {
+          aiMsg.textContent = "Com base no comportamento dos consumidores no Gruplace, os calçados e acessórios casuais possuem 34% mais intenção de compra. Recomendo destacar esses itens na vitrine principal.";
+        } else if (lower.includes('campanha')) {
+          aiMsg.textContent = "Sugiro criar uma campanha relâmpago de 'Frete Grátis no Fim de Semana' para aumentar o volume de pedidos em 15%. Deseja que eu monte o rascunho?";
+        } else {
+          aiMsg.textContent = "Análise concluída com base nas interações da sua loja. O desempenho semanal está 12,8% superior. Há alguma outra diretriz que gostaria de configurar?";
+        }
+
+        chatContainer.appendChild(aiMsg);
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+      }, 600);
+    }
+
+    function handleChatPress(e) {
+      if (e.key === 'Enter') sendChatMessage();
+    }
+
+    const imageSidebarHTML = `
+      <div class="ia-generator-tool-header">
+        <div>
+          <div class="ia-generator-tool-title"><i class="fa-solid fa-chevron-left"></i> Ferramentas</div>
+          <div class="ia-generator-tool-name">Gerar imagens</div>
+        </div>
+        <i class="fa-regular fa-file-lines" style="color: #6b7280;"></i>
+      </div>
+
+      <div class="ia-generator-section-label">Modelo</div>
+      <div class="ia-generator-model-select">
+        <span><i class="fa-solid fa-wand-magic-sparkles"></i> Auto</span>
+        <i class="fa-solid fa-chevron-down" style="font-size: 12px; color: var(--text-muted);"></i>
+      </div>
+
+      <div class="ia-generator-section-label">Referências (0/8)</div>
+      <div class="ia-generator-references-grid img-grid">
+        <div class="ia-generator-ref-box img-ref"><i class="fa-regular fa-star"></i><span>Estilo</span></div>
+        <div class="ia-generator-ref-box img-ref"><i class="fa-regular fa-user"></i><span>Personagem</span></div>
+        <div class="ia-generator-ref-box img-ref"><i class="fa-solid fa-plus"></i><span>Adicionar</span></div>
+      </div>
+
+      <div class="ia-generator-section-label">Prompt</div>
+      <textarea id="promptInput" class="ia-generator-prompt-box" placeholder="Descreva sua imagem. Use @ para adicionar referências."></textarea>
+
+      <div class="ia-generator-toggle-row">
+        <span>Prompt com IA</span>
+        <label class="ia-generator-switch">
+          <input type="checkbox" checked>
+          <span class="ia-generator-slider"></span>
+        </label>
+      </div>
+
+      <div class="ia-generator-controls-row">
+        <div class="ia-generator-control-pill"><i class="fa-solid fa-minus"></i> 4 <i class="fa-solid fa-plus"></i></div>
+        <div class="ia-generator-control-pill"><i class="fa-regular fa-square"></i> 1:1</div>
+      </div>
+
+      <button class="ia-generator-btn" id="generateBtn">
+        <span>Gerar</span>
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+      </button>
+    `;
+
+    const imageContentHTML = `
+      <div>
+        <h1 class="ia-generator-banner-title"><i class="fa-regular fa-image" style="color: #3b82f6;"></i> Gerador de imagens</h1>
+        <p class="ia-generator-banner-subtitle">Crie imagens IA a partir de um prompt de texto ou uma imagem de referência</p>
+      </div>
+
+      <div class="ia-generator-preview-card">
+        <div style="font-weight: 600; margin-bottom: 5px;">Exemplo de Demonstração</div>
+        <div style="font-size: 12px; color: #9ca3af;">Veja o resultado simulado do prompt inserido</div>
+
+        <div class="ia-generator-preview-box" style="padding-bottom: 25px;">
+          <div class="ia-generator-preview-tag">Modelo1 apresentando nova coleção</div>
+          <p id="outputPreview">Modelo usando peças da nova coleção, em destaque na loja, pose natural e elegante, ambiente contemporâneo, iluminação natural suave, composição editorial de moda.</p>
+          <div class="ia-generator-actions">
+            <i class="fa-solid fa-copy" id="copyBtn" title="Copiar prompt"></i>
+            <i class="fa-solid fa-xmark" id="clearBtn" title="Limpar prompt"></i>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const videoSidebarHTML = `
+      <div class="ia-generator-tool-header">
+        <div>
+          <div class="ia-generator-tool-title"><i class="fa-solid fa-chevron-left"></i> Ferramentas</div>
+          <div class="ia-generator-tool-name">Gerar vídeos</div>
+        </div>
+        <i class="fa-solid fa-box-archive" style="color: #6b7280; font-size: 14px;"></i>
+      </div>
+
+      <div class="ia-generator-section-label">Modelo</div>
+      <div class="ia-generator-model-select">
+        <span><i class="fa-solid fa-wand-magic-sparkles"></i> Auto</span>
+        <i class="fa-solid fa-chevron-down" style="font-size: 12px; color: #6b7280;"></i>
+      </div>
+
+      <div class="ia-generator-section-label">Referências</div>
+      <div class="ia-generator-references-grid">
+        <div class="ia-generator-ref-box"><i class="fa-regular fa-image"></i><span>Imagem inicial</span></div>
+        <div class="ia-generator-ref-box"><i class="fa-regular fa-image"></i><span>Imagem final</span></div>
+      </div>
+
+      <div class="ia-generator-media-toolbar">
+        <div class="ia-generator-media-tool-item"><i class="fa-regular fa-image"></i></div>
+        <div class="ia-generator-media-tool-item"><i class="fa-solid fa-video"></i></div>
+        <div class="ia-generator-media-tool-item"><i class="fa-solid fa-music"></i></div>
+        <div class="ia-generator-media-tool-item"><i class="fa-solid fa-face-smile"></i></div>
+        <div class="ia-generator-media-tool-item"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <div class="ia-generator-media-tool-item"><i class="fa-solid fa-plus"></i> Adicionar mídia</div>
+      </div>
+
+      <div class="ia-generator-section-label">Prompt</div>
+      <textarea id="promptInput" class="ia-generator-prompt-box" placeholder="Referencie seu vídeo ou imagens usando @img1, @vid1..."></textarea>
+
+      <div class="ia-generator-controls-row">
+        <div class="ia-generator-control-pill"><i class="fa-regular fa-clock"></i> 5-6"</div>
+        <div class="ia-generator-control-pill"><i class="fa-solid fa-desktop"></i> 16:9</div>
+        <div class="ia-generator-control-pill"><i class="fa-solid fa-volume-high"></i> ON</div>
+      </div>
+
+      <button class="ia-generator-btn" id="generateBtn">
+        <span>Gerar</span>
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+      </button>
+    `;
+
+    const videoContentHTML = `
+      <div class="ia-generator-banner-wrap">
+        <div>
+          <h1 class="ia-generator-banner-title">
+            <span style="background: #dcfce7; color: #16a34a; padding: 4px 8px; border-radius: 6px; font-size: 14px;"><i class="fa-solid fa-video"></i></span>
+            Gerador de vídeos
+          </h1>
+          <p class="ia-generator-banner-subtitle">Crie vídeos com IA a partir de um prompt de texto ou uma imagem de referência</p>
+        </div>
+        <button class="ia-generator-tutorial-btn"><i class="fa-solid fa-play"></i> Tutorial completo</button>
+      </div>
+
+      <div class="ia-generator-preview-card">
+        <div style="font-weight: 600; margin-bottom: 5px; font-size: 12px; color: #9ca3af;">MODELO & PROMPT ATUAL</div>
+        <div class="ia-generator-preview-box" style="padding-bottom: 35px;">
+          <p id="outputPreview">Modelos usando peças da nova coleção, caminhando e apresentando os looks em uma loja contemporânea. Movimentos suaves de câmera, iluminação natural, detalhes das peças em destaque, estética editorial de moda, visual sofisticado e realista.</p>
+          <div class="ia-generator-actions">
+            <i class="fa-solid fa-copy" id="copyBtn" title="Copiar prompt"></i>
+            <i class="fa-solid fa-xmark" id="clearBtn" title="Limpar prompt"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="ia-generator-community">
+        <div class="ia-generator-community-header">
+          <div class="ia-generator-community-title">Começar a criar</div>
+          <a href="#" class="ia-generator-community-link">Ver tudo <i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i></a>
+        </div>
+        <div style="font-size: 13px; color: #6b7280;">Use modelos prontos, explore as criações da comunidade ou inspire-se com nossa biblioteca</div>
+
+        <div class="ia-generator-grid">
+          <div class="ia-generator-card">
+            <div class="ia-generator-thumb" style="background-image: url('https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=500&q=80')">
+              <button><i class="fa-solid fa-play"></i></button>
+            </div>
+            <div class="ia-generator-card-info">Paisagem Cinemática</div>
+          </div>
+          <div class="ia-generator-card">
+            <div class="ia-generator-thumb" style="background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=500&q=80')">
+              <button><i class="fa-solid fa-play"></i></button>
+            </div>
+            <div class="ia-generator-card-info">Abstrato & Cores</div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const audioSidebarHTML = `
+      <div class="ia-generator-tool-header">
+        <div>
+          <div class="ia-generator-tool-title"><i class="fa-solid fa-chevron-left"></i> Ferramentas</div>
+          <div class="ia-generator-tool-name">Gerar música</div>
+        </div>
+        <i class="fa-regular fa-file-lines" style="color: #6b7280;"></i>
+      </div>
+
+      <div class="ia-generator-section-label">Modelo</div>
+      <div class="ia-generator-model-select">
+        <i class="fa-solid fa-chevron-down" style="font-size: 12px; color: #6b7280;"></i>
+      </div>
+
+      <div class="ia-generator-section-label">Referências</div>
+      <div class="ia-generator-references-grid audio-grid">
+        <div class="ia-generator-ref-box audio-ref"><i class="fa-solid fa-video"></i><span>Vídeo</span></div>
+      </div>
+
+      <div class="ia-generator-section-label">Prompt</div>
+      <textarea id="promptInput" class="ia-generator-prompt-box" placeholder="Descreva o estilo, o clima e os instrumentos..."></textarea>
+
+      <div class="ia-generator-controls-row">
+        <div class="ia-generator-control-pill"><i class="fa-regular fa-clock"></i> 30"</div>
+        <div class="ia-generator-control-pill"><i class="fa-solid fa-music"></i> OFF</div>
+      </div>
+
+      <div class="ia-generator-auto-select">
+        <span><i class="fa-solid fa-download"></i> Auto</span>
+        <i class="fa-solid fa-chevron-down" style="font-size: 10px;"></i>
+      </div>
+
+      <button class="ia-generator-btn" id="generateBtn">
+        <span>Gerar</span>
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+      </button>
+    `;
+
+    const audioContentHTML = `
+      <div>
+        <h1 class="ia-generator-banner-title"><i class="fa-solid fa-music" style="color: #3b82f6;"></i> Gerador de música</h1>
+        <p class="ia-generator-banner-subtitle">Gere músicas sem direitos autorais a partir de um prompt de texto</p>
+      </div>
+
+      <div class="ia-generator-preview-card">
+        <div style="font-weight: 600; margin-bottom: 5px; font-size: 12px; color: #9ca3af;">PROMPT</div>
+        <div class="ia-generator-preview-box" style="padding-bottom: 35px;">
+          <p id="outputPreview">Trilha sonora sofisticada e contemporânea para acompanhar a apresentação da nova coleção, com ritmo elegante, atmosfera envolvente e identidade alinhada ao estilo da marca.</p>
+          <div class="ia-generator-actions">
+            <i class="fa-solid fa-copy" id="copyBtn" title="Copiar prompt"></i>
+            <i class="fa-solid fa-xmark" id="clearBtn" title="Limpar prompt"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="ia-generator-community">
+        <div class="ia-generator-community-header">
+          <div class="ia-generator-community-title">Destaques</div>
+          <a href="#" class="ia-generator-community-link">Ver tudo <i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i></a>
+        </div>
+        <div style="font-size: 13px; color: #6b7280;">Use modelos prontos, explore as criações da comunidade ou inspire-se com nossa biblioteca</div>
+
+        <div class="ia-generator-grid">
+          <div class="ia-generator-card">
+            <div class="ia-generator-thumb" style="background-image: url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=500&q=80')">
+              <button class="ia-generator-use-btn"><i class="fa-solid fa-play"></i> Usar</button>
+            </div>
+            <div class="ia-generator-card-info">Cena de desembalagem</div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const navImageTab = document.getElementById('navImageTab');
+    const navVideoTab = document.getElementById('navVideoTab');
+    const navAudioTab = document.getElementById('navAudioTab');
+    const sidebarContainer = document.getElementById('sidebarContainer');
+    const contentAreaContainer = document.getElementById('contentAreaContainer');
+
+    const defaultVideoPrompt = "Cinematic drone shot flying through a neon-lit futuristic cyberpunk city at night. Volumetric lighting, highly detailed architecture, 4k resolution, realistic physics and motion blur.";
+    const defaultImagePrompt = "acoustic guitar, sitting on a couch, white graphic tee and cap, warm wood-paneled room, soft natural light.";
+    const defaultAudioPrompt = "High-energy electronic track for gaming highlights. Driving synth arpeggios, distorted bass and punchy drums. Tempo: 140 bpm. Mood: intense, fast-paced, and adrenaline-fueled.";
+
+    function loadTab(tabName) {
+      navImageTab.classList.remove('active');
+      navVideoTab.classList.remove('active');
+      navAudioTab.classList.remove('active');
+
+      if (tabName === 'image') {
+        navImageTab.classList.add('active');
+        sidebarContainer.innerHTML = imageSidebarHTML;
+        contentAreaContainer.innerHTML = imageContentHTML;
+      } else if (tabName === 'video') {
+        navVideoTab.classList.add('active');
+        sidebarContainer.innerHTML = videoSidebarHTML;
+        contentAreaContainer.innerHTML = videoContentHTML;
+      } else if (tabName === 'audio') {
+        navAudioTab.classList.add('active');
+        sidebarContainer.innerHTML = audioSidebarHTML;
+        contentAreaContainer.innerHTML = audioContentHTML;
+      }
+
+      initListeners(tabName);
+    }
+
+    function initListeners(tabName) {
+      const promptInput = document.getElementById('promptInput');
+      const outputPreview = document.getElementById('outputPreview');
+      const generateBtn = document.getElementById('generateBtn');
+      const copyBtn = document.getElementById('copyBtn');
+      const clearBtn = document.getElementById('clearBtn');
+
+      let defaultPromptVal = defaultVideoPrompt;
+      if (tabName === 'image') defaultPromptVal = defaultImagePrompt;
+      if (tabName === 'audio') defaultPromptVal = defaultAudioPrompt;
+
+      if (promptInput && outputPreview) {
+        promptInput.addEventListener('input', (e) => {
+          const val = e.target.value.trim();
+          outputPreview.textContent = val !== '' ? val : defaultPromptVal;
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          navigator.clipboard.writeText(outputPreview.textContent).then(() => {
+            const originalClass = copyBtn.className;
+            copyBtn.className = 'fa-solid fa-check';
+            setTimeout(() => { copyBtn.className = originalClass; }, 1500);
+          });
+        });
+      }
+
+      if (clearBtn && promptInput) {
+        clearBtn.addEventListener('click', () => {
+          promptInput.value = '';
+          outputPreview.textContent = defaultPromptVal;
+        });
+      }
+
+      if (generateBtn) {
+        generateBtn.addEventListener('click', () => {
+          const currentPrompt = promptInput ? promptInput.value.trim() : '';
+          if (!currentPrompt) {
+            alert('Por favor, insira ou descreva o conteúdo antes de gerar!');
+            if (promptInput) promptInput.focus();
+            return;
+          }
+
+          const originalBtnHTML = generateBtn.innerHTML;
+          generateBtn.innerHTML = '<span>Processando...</span> <i class="fa-solid fa-spinner fa-spin"></i>';
+          generateBtn.disabled = true;
+
+          setTimeout(() => {
+            alert('Sucesso! Conteúdo gerado com base no seu prompt.');
+            generateBtn.innerHTML = originalBtnHTML;
+            generateBtn.disabled = false;
+          }, 2000);
+        });
+      }
+    }
+
+    navImageTab.addEventListener('click', () => loadTab('image'));
+    navVideoTab.addEventListener('click', () => loadTab('video'));
+    navAudioTab.addEventListener('click', () => loadTab('audio'));
+    loadTab('image');
+  </script>
+</body>
+
+</html>
